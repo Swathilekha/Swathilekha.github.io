@@ -360,7 +360,7 @@ footer{max-width:1120px;margin:0 auto;padding-top:24px;border-top:1px solid var(
 .orb .ob img{width:22px;height:22px;filter:var(--icon);animation:spin 46s linear infinite reverse}
 .orb.r2 .ob img{animation-duration:70s;animation-direction:normal}
 @keyframes spin{to{transform:rotate(360deg)}}
-.core{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 30% 30%,#8a55ad,#21142E);display:grid;place-items:center;color:#fff;font:800 clamp(18px,2.4vw,28px)/1 var(--f);box-shadow:0 0 0 10px color-mix(in srgb,var(--accent2) 25%,transparent),0 0 0 22px color-mix(in srgb,var(--accent2) 12%,transparent)}
+.core{position:absolute;left:37%;top:37%;width:26%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#8a55ad,#21142E);display:grid;place-items:center;color:#fff;font:800 clamp(18px,2.4vw,28px)/1 var(--f);box-shadow:0 0 0 10px color-mix(in srgb,var(--accent2) 25%,transparent),0 0 0 22px color-mix(in srgb,var(--accent2) 12%,transparent)}
 .t-wide{grid-column:span 2}
 .wire{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--card);border-radius:10px;padding:8px}
 .wire i{display:block;height:22px;border-radius:6px;background:var(--surface);border:1px solid var(--line);opacity:.45;animation:build 6s infinite}
@@ -554,7 +554,7 @@ img[src*="icons-c/"]{filter:none!important}
 .xt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative;padding-top:34px}
 .xt::before{content:"";position:absolute;left:0;right:0;top:11px;height:3px;border-radius:3px;background:var(--line)}
 .xt::after{content:"";position:absolute;left:0;top:11px;height:3px;border-radius:3px;background:linear-gradient(90deg,#E070B8,#6D3A8C);width:100%;transform-origin:left;animation:grow 3s ease-out 1 both}
-.xj{position:relative;padding:18px;display:grid;gap:10px;align-content:start}
+.xj{position:relative}
 .xj::before{content:"";position:absolute;top:-30px;left:18px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);z-index:1}
 .xj.now::before{background:var(--accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent2) 40%,transparent);animation:pulse 1.8s infinite}
 .mono{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font:800 15px/1 var(--f);color:#fff}
@@ -604,14 +604,125 @@ section{position:relative}
 .lotr{position:absolute;right:0;top:clamp(26px,5vw,60px);width:clamp(120px,15vw,190px);aspect-ratio:1.25;pointer-events:none}
 .lotm{width:clamp(110px,12vw,150px);aspect-ratio:1;margin-bottom:-18px}
 
+
+/* ===== v10 ===== */
+/* experience flip cards */
+.xj{perspective:1000px;padding:0!important;background:none!important;border:none!important;box-shadow:none!important;min-height:250px;cursor:pointer;outline:none}
+.flip{position:relative;width:100%;height:100%;min-height:250px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.xj:hover .flip,.xj:focus-visible .flip,.xj.open .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);padding:18px;display:grid;gap:10px;align-content:start;box-shadow:0 1px 2px var(--shadow)}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,#6D3A8C,#21142E);color:#fff;border:none}
+.face.back ul{margin:0;padding-left:16px;display:grid;gap:6px;font-size:13px;line-height:1.45;color:#E9DCF3}
+.face.back b{font:700 14px/1.2 var(--f)}
+.logo2{width:48px;height:48px;border-radius:14px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.logo2 img{width:78%;height:78%;object-fit:contain}
+.logo2.mono2{border:none;color:#fff;font:800 15px/1 var(--f)}
+.tap{position:absolute;right:14px;top:16px;font:600 10px/1 var(--m);letter-spacing:.08em;color:var(--mute);display:flex;align-items:center;gap:5px}
+.tap::before{content:"↻";font-size:13px}
+/* reel-style projects */
+.rp{padding:clamp(20px,3vw,34px);display:grid;gap:22px}
+.rp-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.rp-l{display:grid;gap:10px;min-width:0}
+.rp-t{font:800 clamp(28px,3.8vw,46px)/.95 var(--f);letter-spacing:-.03em;text-transform:uppercase;margin:0}
+.rp-stats{display:flex;gap:clamp(16px,2.6vw,34px);text-align:right}
+.rp-stats b{display:block;font:800 clamp(28px,3.4vw,44px)/1 var(--f);letter-spacing:-.03em}
+.rp-stats span{font:600 10.5px/1.3 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.rp-vis{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.phones{display:flex;gap:14px;align-items:flex-end}
+.phones .phone{width:176px}
+.phones .phone:nth-child(2){transform:translateY(-18px)}
+.clg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tl2{border-radius:16px;padding:14px;display:grid;gap:8px;align-content:start;min-height:150px;position:relative;overflow:hidden;color:#21142E}
+.tl2 h6{margin:0;font:700 10px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:rgba(33,20,46,.6)}
+.t-pink{background:linear-gradient(150deg,#FBD3E9,#F6B6D8)}.t-lav{background:linear-gradient(150deg,#E7DAFB,#CDB6F5)}
+.t-mint{background:linear-gradient(150deg,#D4F3E4,#A9E5C9)}.t-peach{background:linear-gradient(150deg,#FFE4CC,#FFC9A0)}
+.t-blue{background:linear-gradient(150deg,#DCE8FF,#B7CDFB)}.t-dark{background:linear-gradient(150deg,#2B1A3A,#21142E);color:#E2D4EE}.t-dark h6{color:#C8A2D8}
+.t-photo{padding:0}.t-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.wide2{grid-column:span 2}
+.tl2 .gauge{max-width:170px;justify-self:center}
+.tl2 .chart{max-height:110px}
+.tl2 .emb{max-height:120px}
+.clg{align-content:start}
+/* phone screens */
+.scr-h{padding:30px 12px 12px;color:#fff;background:linear-gradient(150deg,#6D3A8C,#E070B8);display:grid;gap:4px}
+.scr-h b{font:800 15px/1.1 var(--f)}.scr-h span{font:500 10px/1 var(--m);opacity:.85}
+.scr-b{padding:10px;display:grid;gap:7px;font-size:10.5px;color:#21142E}
+.lr{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;background:#fff;border-radius:10px;padding:7px;box-shadow:0 1px 0 #eee}
+.lr i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 10px/1 var(--f);font-style:normal;color:#fff}
+.lr b{display:block;font-size:10.5px}.lr small{color:#76698A;font-size:9px}
+.st3{border-radius:999px;padding:3px 7px;font:700 8px/1 var(--f)}
+.call{flex:1;background:radial-gradient(circle at 50% 30%,#6D3A8C,#21142E 70%);color:#fff;display:grid;justify-items:center;align-content:start;gap:8px;padding:34px 12px 12px;text-align:center}
+.call .av{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#C8A2D8,#E070B8);display:grid;place-items:center;font:800 20px/1 var(--f);box-shadow:0 0 0 0 rgba(224,112,184,.6);animation:ringp 2s infinite}
+@keyframes ringp{70%{box-shadow:0 0 0 16px rgba(224,112,184,0)}100%{box-shadow:0 0 0 0 rgba(224,112,184,0)}}
+.call b{font:700 13px/1.2 var(--f)}.call small{font:500 10px/1 var(--m);color:#C8A2D8}
+.call .mw{width:100%;height:30px}
+.call .mw i{background:linear-gradient(#F6B6D8,#C8A2D8)}
+.call .bb{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 8px;font-size:10px;text-align:left;width:100%}
+.call .btns{display:flex;gap:18px;margin-top:4px}.call .btns span{width:34px;height:34px;border-radius:50%;display:block}
+.vl{flex:1;background:linear-gradient(170deg,#F7EDFF,#E7DAFB);display:grid;justify-items:center;align-content:center;gap:12px;padding:30px 12px 12px;text-align:center;color:#21142E}
+.mic{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#6D3A8C,#E070B8);display:grid;place-items:center;animation:ringp 2s infinite}
+.mic svg{width:28px;height:28px;fill:#fff}
+.vl .wv2{display:flex;gap:2px;align-items:center;height:36px;width:90%}.vl .wv2 i{flex:1;border-radius:2px;background:#6D3A8C;animation:eq 1s ease-in-out infinite}
+.vl .say{background:#fff;border-radius:10px;padding:7px 9px;font-size:10.5px}
+.vl .ok{color:#1c6b3d;background:#dff1e6;border-radius:999px;padding:4px 10px;font:700 10px/1 var(--f)}
+.gz{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:10px}
+.gz div{background:#fff;border-radius:10px;padding:8px;display:grid;gap:3px}
+.gz span{font:600 8px/1 var(--m);letter-spacing:.1em;color:#76698A}.gz b{font:800 16px/1 var(--f)}
+.gz u{display:block;height:5px;border-radius:5px;background:#F1E9F7;overflow:hidden}.gz u i{display:block;height:100%;border-radius:5px}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.rg i{aspect-ratio:9/14;display:block;position:relative}
+.rg i::after{content:"▶";position:absolute;left:5px;bottom:4px;color:#fff;font-size:8px}
+.mini-kb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mini-kb div{background:rgba(255,255,255,.6);border-radius:8px;padding:5px;display:grid;gap:4px;align-content:start;min-height:70px}
+.mini-kb em{font:700 7.5px/1 var(--m);font-style:normal;color:rgba(33,20,46,.55)}
+.mini-kb i{display:block;height:12px;border-radius:4px}
+/* system map neat */
+.sysmap .edge{fill:none;stroke:color-mix(in srgb,var(--accent2) 70%,var(--line));stroke-width:1.6;stroke-dasharray:none;animation:none;stroke-linejoin:round}
+.sysmap .pk{fill:#E070B8;filter:none}
+.sysmap .nd rect{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.sysmap .nd.svc rect{fill:color-mix(in srgb,#C8A2D8 22%,var(--surface));stroke:#C8A2D8}
+.sysmap .nd.db rect{fill:color-mix(in srgb,#A9E5C9 30%,var(--surface));stroke:#7fcfaa}
+.sysmap .nd text{font:600 11px var(--m)}
+/* lottie badges: small and tidy */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.lotb{width:76px;height:76px;border-radius:22px;background:var(--card);border:1px solid var(--line);flex:none;overflow:hidden;padding:6px}
+/* github deck calmer */
+.rw{transform:none!important}
+.pv{height:120px}
+.pv.c1{background:linear-gradient(150deg,#FBD3E9,#E7DAFB)}.pv.c2{background:linear-gradient(150deg,#E7DAFB,#CDB6F5)}.pv.c3{background:linear-gradient(150deg,#D4F3E4,#DCE8FF)}
+.pv.c4{background:linear-gradient(150deg,#FFE4CC,#FBD3E9)}.pv.c5{background:linear-gradient(150deg,#FFD9D9,#FFE4CC)}.pv.c6{background:linear-gradient(150deg,#DCE8FF,#E7DAFB)}
+.pv>*{animation:bobs 5s ease-in-out infinite}
+@keyframes bobs{50%{transform:translateY(-4px)}}
+.pv .scanline{display:none}
+.pv .kb .tk{animation:none}.pv .kb .tk.b{left:37%}
+.pv .books i{animation:none}
+.pv .url .bar span{animation:none;clip-path:none}.pv .url .verdict{animation:none;opacity:1}
+.pv .wv i{animation-duration:1.8s}
+/* contact: reference reel layout */
+.gtc3{display:grid;justify-items:center;gap:22px;text-align:center}
+.gstage{position:relative;width:100%;display:grid;justify-items:center;padding:10px 0}
+.gstage .polaroid{position:absolute;left:clamp(0px,3vw,40px);top:58%;width:clamp(130px,15vw,180px);transform:rotate(-8deg);z-index:2}
+.stamp{position:absolute;right:clamp(0px,4vw,60px);top:62%;width:92px;height:92px;border-radius:50%;border:1.5px dashed var(--accent);display:grid;place-items:center;font:700 13px/1.1 var(--m);color:var(--accent);transform:rotate(12deg);animation:spin 24s linear infinite}
+.stamp b{display:block;font:800 18px/1 var(--f)}
+.cinfo{display:grid;gap:12px;justify-items:center;margin-top:clamp(40px,8vw,90px)}
+.cinfo .ln{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.cinfo .ico{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.cinfo .ico svg{width:15px;height:15px;fill:var(--on-ink)}
+.ico2{width:42px;height:42px;border-radius:50%;background:var(--ink);display:grid;place-items:center;transition:transform .2s}.ico2:hover{transform:translateY(-3px);background:var(--accent)}
+.ico2 img{width:18px;height:18px;filter:var(--icon-inv)}.ico2 svg{width:18px;height:18px;fill:var(--on-ink)}
+.cinfo code{font:500 16px/1.4 var(--m);user-select:all}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (max-width:960px){
   .abt{grid-template-columns:repeat(2,minmax(0,1fr))}
   .xt{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:46px}
   .accd{flex-direction:column;height:auto}
-  .pan{min-height:64px;flex:none;height:64px}
-  .pan.on{height:440px}
-  .pan .vlab{writing-mode:horizontal-tb;transform:none;left:20px;bottom:auto;top:24px}
+  .pan,.pan.on{flex:none;height:380px;min-height:0;cursor:default}
+  .pan .vlab,.pbar2{display:none}
+  .pan .pc{opacity:1;top:auto;bottom:22px;transform:none;max-width:calc(100% - 40px)}
+  .pan::after,.pan:not(.on)::after{background:linear-gradient(0deg,rgba(18,10,24,.95) 10%,rgba(18,10,24,.55) 55%,rgba(18,10,24,.15))}
+  .rp-head{grid-template-columns:minmax(0,1fr)}.rp-stats{text-align:left}
+  .rp-vis{grid-template-columns:minmax(0,1fr)}.phones{justify-content:center}
   .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .deck{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .ghtop{grid-template-columns:minmax(0,1fr)}
@@ -621,6 +732,10 @@ section{position:relative}
   .links a.opt{display:none}
 }
 @media (max-width:640px){
+  .phones .phone{width:46%}.phones .phone:nth-child(2){transform:none}
+  .clg{grid-template-columns:minmax(0,1fr)}.wide2{grid-column:auto}
+  .gstage .polaroid{position:static;transform:rotate(-4deg);margin-top:14px}.stamp{display:none}.cinfo{margin-top:10px}
+  .lotb{width:60px;height:60px}
   .lotr{display:none}
   .abt,.xt{grid-template-columns:minmax(0,1fr)}
   .gtc .row{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
@@ -669,10 +784,9 @@ section{position:relative}
 
 <!-- HERO -->
 <header class="hero">
-  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <div>
     <div class="kick"><i></i>Software engineer · Chennai, India</div>
-    <h1><span class="shim">Swathilekha</span> V</h1>
+    <h1>Swathilekha <span>V</span></h1>
     <p class="lead">Full-stack developer and UI designer. I build products end to end, from the first Figma frame to React and Next.js frontends, APIs, Docker, Kubernetes and CI/CD, with applied AI along the way.</p>
     <div class="cta">
       <a class="btn" href="#projects">See my work</a>
@@ -712,13 +826,12 @@ section{position:relative}
 
 <!-- ABOUT -->
 <section id="about">
-  <div class="lotr" data-lottie="assets/lottie/coder.json" aria-hidden="true"></div>
-  <p class="label">About</p>
-  <h2>Engineer first, with an eye for design.</h2>
+  <div class="shead"><div><p class="label">About</p>
+  <h2>Engineer first, with an eye for design.</h2></div><div class="lotb" data-lottie="assets/lottie/coder.json" aria-hidden="true"></div></div>
   <p class="lead2">I own products end to end: interface, frontend, APIs and deployment, with applied AI on the side.</p>
   <div class="abt">
-    <div class="card c1 spot"><small>Now</small><span class="big">Zetta Tech</span><b>Software Engineering Intern</b><span style="color:#E2D4EE;font-size:13px">10-month internship · 2026</span></div>
-    <div class="card c2 spot"><small>Education</small><span class="big">VIT</span><b>Integrated M.Tech, Software Engineering</b><span class="muted" style="font-size:13px">2022–2027 · CGPA 8.93</span></div>
+    <div class="card c1 spot"><small>Now</small><span style="display:flex;align-items:center;gap:10px"><span class="logo2"><img src="assets/logos/zetta-mark.webp" alt="Zetta Tech"></span><span class="big">Zetta Tech</span></span><b>Software Engineering Intern</b><span style="color:#E2D4EE;font-size:13px">10-month internship · 2026</span></div>
+    <div class="card c2 spot"><small>Education</small><span style="display:flex;align-items:center;gap:10px"><span class="logo2"><img src="assets/logos/vit.webp" alt="VIT"></span><span class="big">VIT</span></span><b>Integrated M.Tech, Software Engineering</b><span class="muted" style="font-size:13px">2022–2027 · CGPA 8.93</span></div>
     <div class="card c3 spot"><small>Focus</small><b>Full-stack · UI/UX · Applied AI</b>
       <div class="ic"><span><img src="assets/icons-c/react.svg" alt="React"></span><span><img src="assets/icons-c/figma.svg" alt="Figma"></span><span><img src="assets/icons-c/nodedotjs.svg" alt="Node.js"></span><span><img src="assets/icons-c/pytorch.svg" alt="PyTorch"></span></div></div>
     <div class="card c4 spot"><small>Based in</small><span class="big">Chennai</span><b>India</b><span class="pin"><i></i><i></i><b></b></span></div>
@@ -730,10 +843,15 @@ section{position:relative}
   <p class="label">Experience</p>
   <h2>Where I've worked</h2>
   <div class="xt">
-    <div class="card xj now spot"><div class="mono" style="background:linear-gradient(135deg,#6D3A8C,#E070B8)">ZT</div><span class="when">2026 – PRESENT · 10 MO</span><h3>Software Engineering Intern<em>Zetta Tech</em></h3><div class="win2"><b>3</b><span>live products shipped end to end</span></div></div>
-    <div class="card xj spot"><div class="mono" style="background:linear-gradient(135deg,#3b82f6,#6D3A8C)">QB</div><span class="when">JUN 2025</span><h3>Full Stack Developer Intern<em>Quadrobay Technologies</em></h3><div class="win2"><b>5+</b><span>full-stack modules</span></div></div>
-    <div class="card xj spot"><div class="mono" style="background:linear-gradient(135deg,#2E9A6B,#6D3A8C)">EZ</div><span class="when">MAY 2025</span><h3>Software Development Intern<em>Skandaguru (Ezlearn)</em></h3><div class="win2"><b>25%</b><span>faster LMS responses</span></div></div>
-    <div class="card xj spot"><div class="mono" style="background:linear-gradient(135deg,#0078D4,#6D3A8C)">IN</div><span class="when">MAY 2025</span><h3>AI &amp; Cloud Intern<em>Inceptez Technologies</em></h3><div class="win2"><b>35%</b><span>less manual ticket work</span></div></div>
+    <div class="xj now" tabindex="0" role="button" aria-label="Software Engineering Intern at Zetta Tech: show details"><div class="flip">
+      <div class="face"><span class="logo2"><img src="assets/logos/zetta-mark.webp" alt="Zetta Tech"></span><span class="tap">tap</span><span class="when">2026 – PRESENT · 10 MO</span><h3>Software Engineering Intern<em>Zetta Tech</em></h3><div class="win2"><b>3</b><span>live products shipped</span></div></div>
+      <div class="face back"><b>Zetta Tech</b><ul><li>Designed and built zettatech.in, bullionwale.com and coinsandbars.in end to end</li><li>React / Next.js on REST APIs and microservices, shipped with Docker, Kubernetes and CI/CD</li><li>Production support for a real-estate CRM used daily by agents</li><li>AI video workflows with Claude Opus 5.5: 1M+ views</li></ul></div></div></div><div class="xj " tabindex="0" role="button" aria-label="Full Stack Developer Intern at Quadrobay Technologies: show details"><div class="flip">
+      <div class="face"><span class="logo2"><img src="assets/logos/quadrobay.webp" alt="Quadrobay"></span><span class="tap">tap</span><span class="when">JUN 2025</span><h3>Full Stack Developer Intern<em>Quadrobay Technologies</em></h3><div class="win2"><b>5+</b><span>full-stack modules</span></div></div>
+      <div class="face back"><b>Quadrobay Technologies</b><ul><li>Built 5+ full-stack modules</li><li>Integrated third-party APIs</li><li>Shipped 3+ admin-panel features</li></ul></div></div></div><div class="xj " tabindex="0" role="button" aria-label="Software Development Intern at Skandaguru (Ezlearn): show details"><div class="flip">
+      <div class="face"><span class="logo2 mono2" style="background:linear-gradient(135deg,#2E9A6B,#6D3A8C)">EZ</span><span class="tap">tap</span><span class="when">MAY 2025</span><h3>Software Development Intern<em>Skandaguru (Ezlearn)</em></h3><div class="win2"><b>25%</b><span>faster LMS responses</span></div></div>
+      <div class="face back"><b>Skandaguru (Ezlearn)</b><ul><li>SaaS LMS with 500+ employee training records</li><li>Optimised Node.js and MySQL services: 25% faster</li><li>Deployed on AWS for multi-user access</li></ul></div></div></div><div class="xj " tabindex="0" role="button" aria-label="AI &amp; Cloud Intern at Inceptez Technologies: show details"><div class="flip">
+      <div class="face"><span class="logo2"><img src="assets/logos/inceptez.webp" alt="Inceptez"></span><span class="tap">tap</span><span class="when">MAY 2025</span><h3>AI &amp; Cloud Intern<em>Inceptez Technologies</em></h3><div class="win2"><b>35%</b><span>less manual ticket work</span></div></div>
+      <div class="face back"><b>Inceptez Technologies</b><ul><li>Voice-based ticket analytics on Azure with the OpenAI API</li><li>Speech-to-text and intent-extraction NLP pipelines</li><li>35% less manual effort across 10+ intent categories</li></ul></div></div></div>
   </div>
 </section>
 
@@ -744,109 +862,71 @@ section{position:relative}
   <div class="folders"><a class="folder" href="#p1"><span class="fd"><svg class="back" viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--accent)" opacity=".55"/></svg><span class="peek pk dark"><i>POST /api/leads <b>201</b></i><i>ws call.started</i><i>llm.extract <b>4/5</b></i><i>lead.qualified ✓</i></span><span class="front"></span></span>CRM support</a><a class="folder" href="#p2"><span class="fd"><svg class="back" viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--accent)" opacity=".55"/></svg><span class="peek pk"><span class="cmx"><em style="opacity:1"></em><em style="opacity:0.35"></em><em style="opacity:0.12"></em><em style="opacity:0.3"></em><em style="opacity:1"></em><em style="opacity:0.3"></em><em style="opacity:0.1"></em><em style="opacity:0.35"></em><em style="opacity:1"></em></span></span><span class="front"></span></span>Skinverse</a><a class="folder" href="#p3"><span class="fd"><svg class="back" viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--accent)" opacity=".55"/></svg><span class="peek pk dark"><span class="wvx"><em style="height:20%;animation-delay:-0.00s"></em><em style="height:62%;animation-delay:-0.13s"></em><em style="height:89%;animation-delay:-0.26s"></em><em style="height:93%;animation-delay:-0.39s"></em><em style="height:70%;animation-delay:-0.52s"></em><em style="height:30%;animation-delay:-0.65s"></em><em style="height:53%;animation-delay:-0.78s"></em><em style="height:85%;animation-delay:-0.00s"></em><em style="height:94%;animation-delay:-0.13s"></em><em style="height:77%;animation-delay:-0.26s"></em><em style="height:40%;animation-delay:-0.39s"></em><em style="height:43%;animation-delay:-0.52s"></em><em style="height:79%;animation-delay:-0.65s"></em><em style="height:94%;animation-delay:-0.78s"></em><em style="height:84%;animation-delay:-0.00s"></em><em style="height:50%;animation-delay:-0.13s"></em><em style="height:33%;animation-delay:-0.26s"></em><em style="height:72%;animation-delay:-0.39s"></em><em style="height:93%;animation-delay:-0.52s"></em><em style="height:88%;animation-delay:-0.65s"></em><em style="height:60%;animation-delay:-0.78s"></em><em style="height:22%;animation-delay:-0.00s"></em></span></span><span class="front"></span></span>Voiceprint</a><a class="folder" href="#p4"><span class="fd"><svg class="back" viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--accent)" opacity=".55"/></svg><span class="peek pk img"><img src="assets/img/iot-board.webp" alt=""></span><span class="front"></span></span>Smart compost</a><a class="folder" href="#p5"><span class="fd"><svg class="back" viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--accent)" opacity=".55"/></svg><span class="peek pk"><i><b>role</b>: scriptwriter</i><i><b>task</b>: 5 hooks</i><i><b>model</b>: opus-5.5</i></span><span class="front"></span></span>AI video pipeline</a></div>
   <div class="projects">
 
-    <article class="card proj" id="p1">
-      <div class="ptext">
-        <div class="ptop"><span class="num">01</span><h3>Real-estate CRM support</h3><span class="tag">Zetta Tech</span></div>
-        <p class="one">Keeping a live CRM that many real-estate agents use every day running, and closing the loop on every client issue.</p>
-        <div class="chips"><span class="chip">support</span><span class="chip">debugging</span><span class="chip">REST APIs</span><span class="chip">client comms</span></div>
-      </div>
-      <div class="pvis"><div class="laptop"><div class="lid"><div class="lscreen">
-        <div class="win">
-          <div class="wbar"><i></i><i></i><i></i><b>agent-console</b><span>/ crm / leads</span><span class="live">demo data</span></div>
-          <div class="console">
-            <div class="steps"><div class="step"><span>01</span>Lead in</div><div class="step"><span>02</span>AI call</div><div class="step"><span>03</span>Qualified</div><div class="step"><span>04</span>Visit</div></div>
-            <div class="cmain">
-              <div class="pnl"><div class="cp"><span class="c pu">NEW LEAD</span><span class="c">website form</span><span class="c ok">dedupe ✓</span></div><h5>Lead #4821 · Karthik R.</h5>
-                <dl class="kv"><dt>Looking for</dt><dd>2BHK apartment</dd><dt>Budget</dt><dd>₹80L – 1 Cr</dd><dt>Location</dt><dd>OMR, Chennai</dd><dt>Assigned to</dt><dd>AI calling queue</dd></dl></div>
-              <div class="pnl"><div class="cp"><span class="c pu">ON CALL · 00:26</span><span class="c">Tamil + English</span></div><div class="mw" id="mw"></div>
-                <div class="bub ai"><small>AI AGENT</small>வணக்கம் Karthik! Calling about the OMR project you enquired on.</div>
-                <div class="bub me"><small>LEAD</small>Yes, looking for a 2BHK near the IT corridor.</div></div>
-              <div class="pnl"><div class="rr"><svg class="ring" viewBox="0 0 92 92" width="92" height="92"><circle class="bg" cx="46" cy="46" r="36"/><circle class="fg" cx="46" cy="46" r="36"/><text x="46" y="52" text-anchor="middle">4/5</text></svg>
-                <div class="ck"><div>Budget<b>✓</b></div><div>Location<b>✓</b></div><div>Timeline<b>✓</b></div><div>Home loan<b>✓</b></div><div>Site visit<span class="muted">asking…</span></div></div></div>
-                <div class="cp"><span class="c ok">qualified</span><span class="c">fields extracted by LLM</span></div></div>
-              <div class="pnl"><div class="bub wa"><small>WHATSAPP</small>📄 OMR-Project-Brochure.pdf<br>Here's the brochure and price list. ✓✓</div>
-                <div class="cal"><div class="d"><small>SAT</small>14</div><div><b>Site visit confirmed</b><br><span class="muted">11:00 AM · agent assigned</span></div></div>
-                <div class="cp"><span class="c ok">call score 8.6 / 10</span><span class="c">synced to CRM</span></div></div>
-            </div>
-            <div class="log"><div class="ln" id="logln"></div></div>
-          </div>
-        </div>
-      </div></div><div class="lbase"></div></div></div>
-    </article>
-
-    <article class="card proj flip" id="p2">
-      <div class="ptext">
-        <div class="ptop"><span class="num">02</span><h3>Skinverse</h3><span class="tag">AI · computer vision</span></div>
-        <p class="one">A web app that detects skin type and acne severity from a single face photo.</p>
-        <div class="metrics"><div><b>1000+</b><span>training images</span></div><div><b>2</b><span>tasks</span></div><div><b>CNN</b><span>MobileNetV2</span></div></div>
-        <div class="chips"><span class="chip"><img src="assets/icons-c/python.svg" alt="">Python</span><span class="chip"><img src="assets/icons-c/tensorflow.svg" alt="">TensorFlow</span><span class="chip"><img src="assets/icons-c/keras.svg" alt="">Keras</span></div>
-        <div><a class="btn ghost sm" href="https://github.com/Swathilekha/skinverse" target="_blank" rel="noopener">View code ↗</a></div>
-      </div>
-      <div class="pvis combo"><div class="phone"><div class="screen"><div class="scan"><svg viewBox="0 0 100 120" fill="none" stroke="var(--accent)" stroke-width="2.2"><ellipse cx="50" cy="58" rx="32" ry="42"/><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"/><g stroke-dasharray="3 3"><rect x="24" y="64" width="16" height="14" rx="3"/><rect x="62" y="40" width="14" height="12" rx="3"/></g></svg><span class="scanline"></span></div><div class="res"><div><b>Skin type: Combination</b><div class="meter"><i style="width:82%;background:var(--accent)"></i></div></div><div><b>Acne severity: Mild</b><div class="meter"><i style="width:34%;background:var(--accent2)"></i></div></div><span class="muted">example result</span></div></div></div><div class="stack"><div class="dc"><h6>Training accuracy <em>illustrative</em></h6>
-          <svg class="chart" viewBox="0 0 220 110"><g class="gl"><line x1="20" y1="10" x2="215" y2="10"/><line x1="20" y1="40" x2="215" y2="40"/><line x1="20" y1="70" x2="215" y2="70"/><line x1="20" y1="100" x2="215" y2="100"/></g><text class="ax" x="0" y="13">1.0</text><text class="ax" x="0" y="73">0.6</text>
-            <path d="M20 96 C45 70 60 46 85 34 S140 20 215 16 L215 100 L20 100Z" fill="var(--accent2)" opacity=".2"/><path class="draw" stroke="var(--accent)" d="M20 96 C45 70 60 46 85 34 S140 20 215 16"/><path class="draw b" stroke="var(--ink)" stroke-dasharray="5 4" d="M20 98 C45 78 62 56 88 44 S145 30 215 26"/></svg>
-          <div class="legend"><span><i style="background:var(--accent)"></i>train</span><span><i style="background:var(--ink)"></i>validation</span></div></div>
-        <div class="dc"><h6>Confusion matrix · acne</h6>
-          <div class="cm"><span></span><span>mild</span><span>mod</span><span>sev</span><span>mild</span><i style="background:var(--accent)"></i><i style="background:var(--accent2);opacity:.45"></i><i style="background:var(--card)"></i><span>mod</span><i style="background:var(--accent2);opacity:.5"></i><i style="background:var(--accent)"></i><i style="background:var(--accent2);opacity:.4"></i><span>sev</span><i style="background:var(--card)"></i><i style="background:var(--accent2);opacity:.45"></i><i style="background:var(--accent)"></i></div></div>
-        </div></div>
-    </article>
-
-    <article class="card proj" id="p3">
-      <div class="ptext">
-        <div class="ptop"><span class="num">03</span><h3>Voiceprint authentication</h3><span class="tag">AI · security</span></div>
-        <p class="one">Logs a user in by how they speak, and makes a replayed recording useless.</p>
-        <div class="metrics"><div><b>94.6%</b><span>accuracy</span></div><div><b>3.8%</b><span>equal error rate</span></div></div>
-        <div class="chips"><span class="chip"><img src="assets/icons-c/pytorch.svg" alt="">PyTorch</span><span class="chip">SpeechBrain</span><span class="chip"><img src="assets/icons/flask.svg" alt="">Flask</span></div>
-        <div><a class="btn ghost sm" href="https://github.com/Swathilekha/Voice_print_authentication" target="_blank" rel="noopener">View code ↗</a></div>
-      </div>
-      <div class="pvis"><div class="laptop"><div class="lid"><div class="lscreen pad">
-        <div class="win"><div class="wbar"><i></i><i></i><i></i><b>voice-login</b><span class="live">verified</span></div><div class="wave" id="wave"></div></div>
-        <div class="vrow">
-          <div class="dc spg"><h6>Spectrogram <em>live</em></h6><canvas id="spec" width="300" height="96"></canvas></div>
-          <div class="dc"><h6>x-vector space</h6>
-            <svg class="chart emb" viewBox="0 0 200 110"><g id="pts"></g><text x="94" y="20">enrolled user</text><circle class="new" cx="118" cy="44" r="4.5"/></svg></div>
-          <div class="dc" style="justify-items:center"><h6 style="width:100%">Score</h6>
-            <svg class="gauge" viewBox="0 0 120 70" width="100%"><path class="trk" d="M10 62 A50 50 0 0 1 110 62"/><path class="val" d="M10 62 A50 50 0 0 1 110 62"/><line class="thr" x1="85" y1="22" x2="92" y2="14"/><text x="58" y="10">threshold</text></svg><span class="acc">ACCEPT ✓</span></div>
-        </div>
-        <div class="vpipe"><span>audio</span><i>→</i><span>MFCC</span><i>→</i><span>ECAPA-TDNN</span><i>→</i><span>x-vector</span><i>→</i><span>PLDA</span><i>→</i><span>challenge</span><i>→</i><span>✓</span></div>
-      </div></div><div class="lbase"></div></div></div>
-    </article>
-
-    <article class="card proj flip" id="p4">
-      <div class="ptext">
-        <div class="ptop"><span class="num">04</span><h3>Smart composting</h3><span class="tag">IoT</span></div>
-        <p class="one">A compost bin that measures its own conditions and corrects them automatically.</p>
-        <div class="metrics"><div><b>−40%</b><span>manual work</span></div><div><b>4+</b><span>sensors</span></div></div>
-        <div class="chips"><span class="chip"><img src="assets/icons-c/espressif.svg" alt="">ESP32</span><span class="chip"><img src="assets/icons/nodered.svg" alt="">Node-RED</span><span class="chip">Embedded C</span></div>
-      </div>
-      <div class="pvis iot">
-        <div class="ph"><img src="assets/img/iot-board.webp" alt="Microcontroller board"></div>
-        <div class="gauges">
-          <div class="g"><span>Temp</span><b>54°C</b><div class="meter"><i style="width:68%"></i></div></div>
-          <div class="g"><span>Moisture</span><b>58%</b><div class="meter"><i style="width:58%"></i></div></div>
-          <div class="g"><span>Gas</span><b>OK</b><div class="meter"><i style="width:22%"></i></div></div>
-          <div class="g"><span>Aeration</span><b>AUTO</b><div class="meter"><i style="width:100%"></i></div></div>
-          <p class="muted" style="grid-column:1/-1;font-size:12px">Example readings</p>
+    <article class="card rp" id="p1">
+      <div class="rp-head"><div class="rp-l"><div class="ptop"><span class="num">01</span><span class="tag">Zetta Tech · support</span></div><h3 class="rp-t">Real-estate CRM</h3><p class="one">Keeping a live CRM that many real-estate agents use every day running, and closing the loop on every client issue.</p><div class="chips"><span class="chip">support</span><span class="chip">debugging</span><span class="chip">REST APIs</span><span class="chip">client comms</span></div></div>
+      <div class="rp-stats"><div><b>Live</b><span>in production</span></div><div><b>Daily</b><span>agent use</span></div><div><b>E2E</b><span>issue to fix</span></div></div></div>
+      <div class="rp-vis">
+        <div class="phones"><div class="phone"><div class="screen"><div class="scr-h"><span>agent app · demo data</span><b>Today's leads</b></div><div class="scr-b"><div class="lr"><i style="background:#6D3A8C">KR</i><div><b>Karthik R.</b><small>2BHK · OMR</small></div><span class="st3" style="background:#dff1e6;color:#1c6b3d">QUALIFIED</span></div><div class="lr"><i style="background:#E070B8">PS</i><div><b>Priya S.</b><small>3BHK · Velachery</small></div><span class="st3" style="background:#fde3f1;color:#a3266b">ON CALL</span></div><div class="lr"><i style="background:#4F7FB0">AM</i><div><b>Arun M.</b><small>Plot · Tambaram</small></div><span class="st3" style="background:#e4e8ff;color:#2f3d9e">NEW</span></div><div class="lr"><i style="background:#2E9A6B">DV</i><div><b>Divya V.</b><small>2BHK · Porur</small></div><span class="st3" style="background:#ffe8d6;color:#a3520f">VISIT SAT</span></div></div></div></div><div class="phone"><div class="screen"><div class="call"><span class="av">KR</span><b>AI calling Karthik R.</b><small>00:26 · Tamil + English</small><div class="mw" id="mw"></div><div class="bb">வணக்கம் Karthik! Calling about the OMR project.</div><div class="bb" style="background:rgba(224,112,184,.25)">Yes, a 2BHK near the IT corridor.</div><div class="btns"><span style="background:#e5484d"></span><span style="background:#2E9A6B"></span></div></div></div></div></div>
+        <div class="clg">
+          <div class="tl2 t-peach"><h6>Support board</h6><div class="mini-kb"><div><em>NEW</em><i style="background:#E070B8"></i><i style="background:#fff"></i></div><div><em>WITH DEV</em><i style="background:#6D3A8C"></i></div><div><em>DONE</em><i style="background:#2E9A6B"></i><i style="background:#2E9A6B"></i></div></div></div>
+          <div class="tl2 t-lav"><h6>Lead qualified</h6><div class="rr"><svg class="ring" viewBox="0 0 92 92" width="80" height="80"><circle class="bg" cx="46" cy="46" r="36" style="stroke:#fff"/><circle class="fg" cx="46" cy="46" r="36" style="animation-delay:0s"/><text x="46" y="52" text-anchor="middle">4/5</text></svg><div class="ck"><div>Budget<b>✓</b></div><div>Location<b>✓</b></div><div>Timeline<b>✓</b></div></div></div></div>
+          <div class="tl2 t-dark wide2"><h6>Event log</h6><div class="log" style="height:84px;background:transparent;padding:0"><div class="ln" id="logln"></div></div></div>
         </div>
       </div>
     </article>
 
-    <article class="card proj" id="p5">
-      <div class="ptext">
-        <div class="ptop"><span class="num">05</span><h3>AI video pipeline</h3><span class="tag">Zetta Tech · LLM</span></div>
-        <p class="one">Turning a client brief into platform-ready YouTube and Instagram videos, with Claude Opus 5.5 in every step.</p>
-        <div class="metrics"><div><b>1M+</b><span>views</span></div><div><b>2</b><span>platforms</span></div></div>
-        <div class="chips"><span class="chip"><img src="assets/icons-c/claude.svg" alt="">Claude Opus 5.5</span><span class="chip">prompt engineering</span></div>
-      </div>
-      <div class="pvis"><div class="laptop"><div class="lid"><div class="lscreen">
-        <div class="win"><div class="wbar"><i></i><i></i><i></i><b>prompts / hook.prompt</b></div>
-          <div class="editor">
-            <div class="tree"><span>▾ prompts/</span><span class="on">hook.prompt</span><span>script.prompt</span><span>captions.prompt</span><span>▾ outputs/</span><span>hooks.json</span></div>
-            <div class="code" id="code"></div>
-            <div class="out"><span style="color:#9a8aab">hooks.json</span><span style="color:#9a8aab">▶ Opus 5.5</span><div class="o">"Still renting at 30?"</div><div class="o">"3 things buyers miss"</div><div class="o">"Your EMI, explained"</div><span class="okk">✓ client approved</span></div>
-          </div>
+    <article class="card rp" id="p2">
+      <div class="rp-head"><div class="rp-l"><div class="ptop"><span class="num">02</span><span class="tag">AI · computer vision</span></div><h3 class="rp-t">Skinverse</h3><p class="one">A web app that detects skin type and acne severity from a single face photo.</p><div class="chips"><span class="chip"><img src="assets/icons-c/python.svg" alt="">Python</span><span class="chip"><img src="assets/icons-c/tensorflow.svg" alt="">TensorFlow</span><span class="chip"><img src="assets/icons-c/keras.svg" alt="">Keras</span></div><div><a class="btn ghost sm" href="https://github.com/Swathilekha/skinverse" target="_blank" rel="noopener">View code ↗</a></div></div>
+      <div class="rp-stats"><div><b>1000+</b><span>images</span></div><div><b>2</b><span>tasks</span></div><div><b>CNN</b><span>MobileNetV2</span></div></div></div>
+      <div class="rp-vis">
+        <div class="phones"><div class="phone"><div class="screen"><div class="scan" style="height:62%;background:linear-gradient(180deg,#FBD3E9,#E7DAFB)"><svg viewBox="0 0 100 120" fill="none" stroke="#6D3A8C" stroke-width="2.6" style="width:58%"><ellipse cx="50" cy="58" rx="32" ry="42"/><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"/></svg><span class="scanline"></span></div><div class="res"><b>Scanning…</b><span class="muted">hold still for a moment</span></div></div></div><div class="phone"><div class="screen"><div class="scr-h"><span>result</span><b>Your skin</b></div><div class="scr-b"><div class="lr"><i style="background:#E070B8">✓</i><div><b>Combination</b><small>skin type</small></div><span class="st3" style="background:#fde3f1;color:#a3266b">0.82</span></div><div class="lr"><i style="background:#6D3A8C">!</i><div><b>Mild acne</b><small>severity</small></div><span class="st3" style="background:#e4e8ff;color:#2f3d9e">LOW</span></div><div class="bars" style="margin-top:4px"><div style="grid-template-columns:62px 1fr">Oily<u><i style="width:11%;background:#E070B8"></i></u></div><div style="grid-template-columns:62px 1fr">Dry<u><i style="width:5%;background:#C8A2D8"></i></u></div><div style="grid-template-columns:62px 1fr">Normal<u><i style="width:2%"></i></u></div></div><span class="muted" style="font-size:9px">example result</span></div></div></div></div>
+        <div class="clg">
+          <div class="tl2 t-lav"><h6>Training accuracy</h6><svg class="chart" viewBox="0 0 220 110"><path d="M20 96 C45 70 60 46 85 34 S140 20 215 16 L215 100 L20 100Z" fill="#fff" opacity=".5"/><path class="draw" stroke="#6D3A8C" d="M20 96 C45 70 60 46 85 34 S140 20 215 16"/><path class="draw b" stroke="#E070B8" stroke-dasharray="5 4" d="M20 98 C45 78 62 56 88 44 S145 30 215 26"/></svg></div>
+          <div class="tl2 t-pink"><h6>Confusion matrix</h6><div class="cm"><span></span><span>mild</span><span>mod</span><span>sev</span><span>mild</span><i style="background:#6D3A8C"></i><i style="background:#C8A2D8"></i><i style="background:#F3E8FB"></i><span>mod</span><i style="background:#C8A2D8"></i><i style="background:#6D3A8C"></i><i style="background:#E7DAFB"></i><span>sev</span><i style="background:#F3E8FB"></i><i style="background:#C8A2D8"></i><i style="background:#6D3A8C"></i></div></div>
+          <div class="tl2 t-mint"><h6>Augmentation</h6><div style="display:flex;gap:10px;justify-content:center;align-items:center;height:80px"><svg viewBox="0 0 100 120" fill="none" stroke="#6D3A8C" stroke-width="2.6" style="width:22%;transform:scaleX(-1)"><ellipse cx="50" cy="58" rx="32" ry="42"/><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"/></svg><svg viewBox="0 0 100 120" fill="none" stroke="#6D3A8C" stroke-width="2.6" style="width:22%;transform:rotate(14deg)"><ellipse cx="50" cy="58" rx="32" ry="42"/><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"/></svg><svg viewBox="0 0 100 120" fill="none" stroke="#6D3A8C" stroke-width="2.6" style="width:22%;opacity:.55"><ellipse cx="50" cy="58" rx="32" ry="42"/><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"/></svg></div></div>
+          <div class="tl2 t-peach"><h6>Model card</h6><p class="mc" style="color:#21142E"><b>backbone</b> MobileNetV2<br><b>input</b> 224×224 crop<br><b>data</b> 1000+ images</p></div>
         </div>
-      </div></div><div class="lbase"></div></div></div>
+      </div>
+    </article>
+
+    <article class="card rp" id="p3">
+      <div class="rp-head"><div class="rp-l"><div class="ptop"><span class="num">03</span><span class="tag">AI · security</span></div><h3 class="rp-t">Voiceprint auth</h3><p class="one">Logs a user in by how they speak, and makes a replayed recording useless.</p><div class="chips"><span class="chip"><img src="assets/icons-c/pytorch.svg" alt="">PyTorch</span><span class="chip">SpeechBrain</span><span class="chip"><img src="assets/icons/flask.svg" alt="">Flask</span></div><div><a class="btn ghost sm" href="https://github.com/Swathilekha/Voice_print_authentication" target="_blank" rel="noopener">View code ↗</a></div></div>
+      <div class="rp-stats"><div><b>94.6%</b><span>accuracy</span></div><div><b>3.8%</b><span>EER</span></div></div></div>
+      <div class="rp-vis">
+        <div class="phones"><div class="phone"><div class="screen"><div class="vl"><small style="font:600 10px var(--m);color:#76698A">VOICE LOGIN</small><span class="mic"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/></svg></span><div class="wv2" id="wave"></div><div class="say">Say: <b>"blue river seven"</b></div><span class="ok">✓ verified</span></div></div></div></div>
+        <div class="clg">
+          <div class="tl2 t-dark spg"><h6>Mel spectrogram</h6><canvas id="spec" width="300" height="96" style="width:100%;height:96px;border-radius:10px;display:block"></canvas></div>
+          <div class="tl2 t-lav"><h6>x-vector space</h6><svg class="chart emb" viewBox="0 0 200 110"><g id="pts"></g><text x="94" y="20">enrolled user</text><circle class="new" cx="118" cy="44" r="4.5"/></svg></div>
+          <div class="tl2 t-mint" style="justify-items:center"><h6 style="justify-self:start">Score</h6><svg class="gauge" viewBox="0 0 120 70" width="100%"><path class="trk" d="M10 62 A50 50 0 0 1 110 62" style="stroke:#fff"/><path class="val" d="M10 62 A50 50 0 0 1 110 62" style="stroke:#2E9A6B"/><line class="thr" x1="85" y1="22" x2="92" y2="14"/><text x="58" y="10">threshold</text></svg><span class="acc" style="color:#1c6b3d">ACCEPT ✓</span></div>
+          <div class="tl2 t-peach"><h6>Pipeline</h6><div class="vpipe"><span>audio</span><i>→</i><span>MFCC</span><i>→</i><span>ECAPA</span><i>→</i><span>PLDA</span><i>→</i><span>✓</span></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card rp" id="p4">
+      <div class="rp-head"><div class="rp-l"><div class="ptop"><span class="num">04</span><span class="tag">IoT</span></div><h3 class="rp-t">Smart compost</h3><p class="one">A compost bin that measures its own conditions and corrects them automatically.</p><div class="chips"><span class="chip"><img src="assets/icons-c/espressif.svg" alt="">ESP32</span><span class="chip"><img src="assets/icons/nodered.svg" alt="">Node-RED</span><span class="chip">Embedded C</span></div></div>
+      <div class="rp-stats"><div><b>−40%</b><span>manual work</span></div><div><b>4+</b><span>sensors</span></div></div></div>
+      <div class="rp-vis">
+        <div class="phones"><div class="phone"><div class="screen"><div class="scr-h" style="background:linear-gradient(150deg,#2E9A6B,#4F7FB0)"><span>compost · live</span><b>Bin #1</b></div><div class="gz"><div><span>TEMP</span><b>54°C</b><u><i style="width:68%;background:#FF9A62"></i></u></div><div><span>MOIST</span><b>58%</b><u><i style="width:58%;background:#4F7FB0"></i></u></div><div><span>GAS</span><b>OK</b><u><i style="width:22%;background:#2E9A6B"></i></u></div><div><span>FAN</span><b>AUTO</b><u><i style="width:100%;background:#6D3A8C"></i></u></div></div><span class="muted" style="font-size:9px;padding:0 10px">example readings</span></div></div></div>
+        <div class="clg">
+          <div class="tl2 t-photo wide2" style="min-height:170px"><img src="assets/img/iot-board.webp" alt="Microcontroller board"></div>
+          <div class="tl2 t-peach"><h6>Temperature</h6><svg class="chart" viewBox="0 0 200 70"><path class="draw" stroke="#E0702E" d="M0 60 C30 50 50 30 80 28 S140 18 200 14"/></svg></div>
+          <div class="tl2 t-blue"><h6>Moisture</h6><svg class="chart" viewBox="0 0 200 70"><path class="draw" stroke="#4F7FB0" d="M0 20 C30 30 60 50 90 44 S150 26 200 30"/></svg></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card rp" id="p5">
+      <div class="rp-head"><div class="rp-l"><div class="ptop"><span class="num">05</span><span class="tag">Zetta Tech · LLM</span></div><h3 class="rp-t">AI video pipeline</h3><p class="one">Turning a client brief into platform-ready YouTube and Instagram videos, with Claude Opus 5.5 in every step.</p><div class="chips"><span class="chip"><img src="assets/icons-c/claude.svg" alt="">Claude Opus 5.5</span><span class="chip">prompt engineering</span></div></div>
+      <div class="rp-stats"><div><b>1M+</b><span>views</span></div><div><b>2</b><span>platforms</span></div></div></div>
+      <div class="rp-vis">
+        <div class="phones"><div class="phone"><div class="screen"><div class="scr-h"><span>client.brand</span><b>Reels</b></div><div class="rg"><i style="background:linear-gradient(160deg,#FBD3E9,#E070B8)"></i><i style="background:linear-gradient(160deg,#E7DAFB,#6D3A8C)"></i><i style="background:linear-gradient(160deg,#D4F3E4,#2E9A6B)"></i><i style="background:linear-gradient(160deg,#FFE4CC,#E0702E)"></i><i style="background:linear-gradient(160deg,#DCE8FF,#4F7FB0)"></i><i style="background:linear-gradient(160deg,#F6B6D8,#6D3A8C)"></i><i style="background:linear-gradient(160deg,#CDB6F5,#21142E)"></i><i style="background:linear-gradient(160deg,#A9E5C9,#4F7FB0)"></i><i style="background:linear-gradient(160deg,#FFC9A0,#E070B8)"></i></div></div></div></div>
+        <div class="clg">
+          <div class="wide2 laptop"><div class="lid"><div class="lscreen"><div class="win"><div class="wbar"><i></i><i></i><i></i><b>prompts / hook.prompt</b></div><div class="editor"><div class="tree"><span>▾ prompts/</span><span class="on">hook.prompt</span><span>script.prompt</span><span>captions.prompt</span></div><div class="code" id="code"></div><div class="out"><span style="color:#9a8aab">▶ Opus 5.5</span><div class="o" style="opacity:1;animation:none">"Still renting at 30?"</div><div class="o" style="opacity:1;animation:none">"3 things buyers miss"</div><span class="okk" style="opacity:1;animation:none">✓ approved</span></div></div></div></div></div><div class="lbase"></div></div>
+          <div class="tl2 t-pink"><h6>Views over time</h6><svg class="chart" viewBox="0 0 200 70"><path d="M0 66 C40 64 70 56 100 42 S160 10 200 4 L200 70 L0 70Z" fill="#fff" opacity=".55"/><path class="draw" stroke="#a3266b" d="M0 66 C40 64 70 56 100 42 S160 10 200 4"/></svg></div>
+          <div class="tl2 t-mint"><h6>Platform split</h6><div style="display:flex;align-items:center;gap:12px"><svg viewBox="0 0 100 100" width="64" height="64"><circle cx="50" cy="50" r="36" fill="none" stroke="#fff" stroke-width="14"/><circle cx="50" cy="50" r="36" fill="none" stroke="#E070B8" stroke-width="14" stroke-dasharray="130 226" transform="rotate(-90 50 50)"/><circle cx="50" cy="50" r="36" fill="none" stroke="#6D3A8C" stroke-width="14" stroke-dasharray="96 226" stroke-dashoffset="-130" transform="rotate(-90 50 50)"/></svg><div class="legend" style="color:#21142E;display:grid;gap:6px"><span><i style="background:#E070B8"></i>Instagram</span><span><i style="background:#6D3A8C"></i>YouTube</span></div></div></div>
+        </div>
+      </div>
     </article>
   </div>
 </section>
@@ -856,7 +936,7 @@ section{position:relative}
   <p class="label">How I ship</p>
   <h2>Microservices, containers and pipelines</h2>
   <div class="eng">
-    <div class="card spot"><h4>Architecture</h4><svg class="sysmap" viewBox="0 0 520 300" role="img" aria-label="Microservices architecture diagram"><defs><linearGradient id="ndg" x1="0" x2="1"><stop offset="0" stop-color="#6D3A8C"/><stop offset="1" stop-color="#E070B8"/></linearGradient></defs><rect class="k8s" x="14" y="160" width="492" height="58" rx="14"/><text class="lbl" x="26" y="154">kubernetes · one container per service</text><path id="e0" class="edge" d="M90 44 C90 74.5 260 74.5 260 91"/><circle class="pk" r="3.6"><animateMotion dur="2.20s" repeatCount="indefinite" begin="-0.00s"><mpath href="#e0"/></animateMotion></circle><path id="e1" class="edge" d="M260 44 C260 74.5 260 74.5 260 91"/><circle class="pk" r="3.6"><animateMotion dur="2.65s" repeatCount="indefinite" begin="-0.37s"><mpath href="#e1"/></animateMotion></circle><path id="e2" class="edge" d="M430 44 C430 74.5 260 74.5 260 91"/><circle class="pk" r="3.6"><animateMotion dur="3.10s" repeatCount="indefinite" begin="-0.74s"><mpath href="#e2"/></animateMotion></circle><path id="e3" class="edge" d="M260 119 C260 153.5 75 153.5 75 174"/><circle class="pk" r="3.6"><animateMotion dur="3.55s" repeatCount="indefinite" begin="-1.11s"><mpath href="#e3"/></animateMotion></circle><path id="e4" class="edge" d="M260 119 C260 153.5 200 153.5 200 174"/><circle class="pk" r="3.6"><animateMotion dur="2.20s" repeatCount="indefinite" begin="-1.48s"><mpath href="#e4"/></animateMotion></circle><path id="e5" class="edge" d="M260 119 C260 153.5 325 153.5 325 174"/><circle class="pk" r="3.6"><animateMotion dur="2.65s" repeatCount="indefinite" begin="-1.85s"><mpath href="#e5"/></animateMotion></circle><path id="e6" class="edge" d="M260 119 C260 153.5 450 153.5 450 174"/><circle class="pk" r="3.6"><animateMotion dur="3.10s" repeatCount="indefinite" begin="-2.22s"><mpath href="#e6"/></animateMotion></circle><path id="e7" class="edge" d="M75 202 C75 235.0 175 235.0 175 254"/><circle class="pk" r="3.6"><animateMotion dur="3.55s" repeatCount="indefinite" begin="-2.59s"><mpath href="#e7"/></animateMotion></circle><path id="e8" class="edge" d="M200 202 C200 235.0 175 235.0 175 254"/><circle class="pk" r="3.6"><animateMotion dur="2.20s" repeatCount="indefinite" begin="-2.96s"><mpath href="#e8"/></animateMotion></circle><path id="e9" class="edge" d="M325 202 C325 235.0 175 235.0 175 254"/><circle class="pk" r="3.6"><animateMotion dur="2.65s" repeatCount="indefinite" begin="-3.33s"><mpath href="#e9"/></animateMotion></circle><path id="e10" class="edge" d="M325 202 C325 235.0 350 235.0 350 254"/><circle class="pk" r="3.6"><animateMotion dur="3.10s" repeatCount="indefinite" begin="-3.70s"><mpath href="#e10"/></animateMotion></circle><path id="e11" class="edge" d="M450 202 C450 235.0 350 235.0 350 254"/><circle class="pk" r="3.6"><animateMotion dur="3.55s" repeatCount="indefinite" begin="-4.07s"><mpath href="#e11"/></animateMotion></circle><g class="nd"><rect x="37" y="16" width="105" height="28" rx="9"/><text x="90" y="34" text-anchor="middle">Next.js web</text></g><g class="nd"><rect x="225" y="16" width="70" height="28" rx="9"/><text x="260" y="34" text-anchor="middle">Mobile</text></g><g class="nd"><rect x="395" y="16" width="70" height="28" rx="9"/><text x="430" y="34" text-anchor="middle">Admin</text></g><g class="nd hot"><rect x="207" y="91" width="105" height="28" rx="9"/><text x="260" y="109" text-anchor="middle">API gateway</text></g><g class="nd"><rect x="40" y="174" width="70" height="28" rx="9"/><text x="75" y="192" text-anchor="middle">auth</text></g><g class="nd"><rect x="165" y="174" width="70" height="28" rx="9"/><text x="200" y="192" text-anchor="middle">rates</text></g><g class="nd"><rect x="290" y="174" width="70" height="28" rx="9"/><text x="325" y="192" text-anchor="middle">orders</text></g><g class="nd"><rect x="415" y="174" width="70" height="28" rx="9"/><text x="450" y="192" text-anchor="middle">notify</text></g><g class="nd"><rect x="126" y="254" width="98" height="28" rx="9"/><text x="175" y="272" text-anchor="middle">PostgreSQL</text></g><g class="nd"><rect x="290" y="254" width="120" height="28" rx="9"/><text x="350" y="272" text-anchor="middle">cache · queue</text></g></svg></div>
+    <div class="card spot"><h4>Architecture</h4><svg class="sysmap" viewBox="0 0 520 300" role="img" aria-label="Microservices architecture diagram"><defs><linearGradient id="ndg" x1="0" x2="1"><stop offset="0" stop-color="#6D3A8C"/><stop offset="1" stop-color="#E070B8"/></linearGradient></defs><rect class="k8s" x="14" y="166" width="492" height="54" rx="14"/><text class="lbl" x="24" y="160">kubernetes</text><path id="e0" class="edge" d="M90 48 V68 Q90 76 98 76 H252 Q260 76 260 84 V98"/><path id="e1" class="edge" d="M260 48 V98"/><path id="e2" class="edge" d="M430 48 V68 Q430 76 422 76 H268 Q260 76 260 84 V98"/><path id="e3" class="edge" d="M260 126 V148 Q260 156 252 156 H83 Q75 156 75 164 V178"/><path id="e4" class="edge" d="M260 126 V148 Q260 156 252 156 H208 Q200 156 200 164 V178"/><path id="e5" class="edge" d="M260 126 V148 Q260 156 268 156 H317 Q325 156 325 164 V178"/><path id="e6" class="edge" d="M260 126 V148 Q260 156 268 156 H442 Q450 156 450 164 V178"/><path id="e7" class="edge" d="M75 206 V228 Q75 236 83 236 H167 Q175 236 175 244 V256"/><path id="e8" class="edge" d="M200 206 V228 Q200 236 192 236 H183 Q175 236 175 244 V256"/><path id="e9" class="edge" d="M325 206 V228 Q325 236 333 236 H342 Q350 236 350 244 V256"/><path id="e10" class="edge" d="M450 206 V228 Q450 236 442 236 H358 Q350 236 350 244 V256"/><circle class="pk" r="3.4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-0.00s"><mpath href="#e0"/></animateMotion></circle><circle class="pk" r="3.4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.80s"><mpath href="#e4"/></animateMotion></circle><circle class="pk" r="3.4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-2.70s"><mpath href="#e6"/></animateMotion></circle><circle class="pk" r="3.4"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-4.05s"><mpath href="#e9"/></animateMotion></circle><g class="nd "><rect x="36" y="20" width="107" height="28" rx="9"/><text x="90" y="38" text-anchor="middle">Next.js web</text></g><g class="nd "><rect x="224" y="20" width="72" height="28" rx="9"/><text x="260" y="38" text-anchor="middle">Mobile</text></g><g class="nd "><rect x="394" y="20" width="72" height="28" rx="9"/><text x="430" y="38" text-anchor="middle">Admin</text></g><g class="nd hot"><rect x="206" y="98" width="107" height="28" rx="9"/><text x="260" y="116" text-anchor="middle">API gateway</text></g><g class="nd svc"><rect x="39" y="178" width="72" height="28" rx="9"/><text x="75" y="196" text-anchor="middle">auth</text></g><g class="nd svc"><rect x="164" y="178" width="72" height="28" rx="9"/><text x="200" y="196" text-anchor="middle">rates</text></g><g class="nd svc"><rect x="289" y="178" width="72" height="28" rx="9"/><text x="325" y="196" text-anchor="middle">orders</text></g><g class="nd svc"><rect x="414" y="178" width="72" height="28" rx="9"/><text x="450" y="196" text-anchor="middle">notify</text></g><g class="nd db"><rect x="125" y="256" width="100" height="28" rx="9"/><text x="175" y="274" text-anchor="middle">PostgreSQL</text></g><g class="nd db"><rect x="289" y="256" width="122" height="28" rx="9"/><text x="350" y="274" text-anchor="middle">cache · queue</text></g></svg></div>
     <div class="card spot"><h4>CI/CD on every pull request</h4><div class="track"><div class="st2"><span><img src="assets/icons-c/git.svg" alt=""></span>Push</div><div class="st2"><span><img src="assets/icons-c/githubactions.svg" alt=""></span>Build</div><div class="st2"><span><img src="assets/icons-c/vitest.svg" alt=""></span>Test</div><div class="st2"><span><img src="assets/icons-c/docker.svg" alt=""></span>Image</div><div class="st2"><span><img src="assets/icons-c/kubernetes.svg" alt=""></span>Deploy</div></div>
       <div class="term"><div>$ git push origin feature/rates</div><div><b>✓</b> lint &amp; type checks <em>passed</em></div><div><b>✓</b> unit + integration tests <em>passed</em></div><div><b>✓</b> docker image pushed</div><div><b>✓</b> k8s rollout <em>healthy</em></div></div>
       <p class="muted" style="font-size:12px">Example run</p></div>
@@ -906,14 +986,13 @@ section{position:relative}
       <div class="ll"><span><i style="background:#DA5B0B"></i>Jupyter / Python</span><span><i style="background:#f1e05a"></i>JavaScript</span><span><i style="background:#e34c26"></i>HTML</span></div>
       <a class="btn ghost sm" href="https://github.com/Swathilekha" target="_blank" rel="noopener" style="justify-self:start">github.com/Swathilekha ↗</a></div>
   </div>
-  <div class="deck"><a class="card rw" href="https://github.com/Swathilekha/skinverse" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>skinverse</b></div><div class="pv"><svg class="face" viewBox="0 0 100 120" fill="none" stroke="var(--accent)" stroke-width="3"><ellipse cx="50" cy="58" rx="32" ry="42"/><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"/></svg><span class="scanline"></span></div><div class="rb"><p>Skin type and acne severity from a face photo.</p><div class="meta"><span><i style="background:#e34c26"></i>HTML</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/Voice_print_authentication" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>Voice_print_authentication</b></div><div class="pv"><div class="wv"><i style="height:18%;animation-delay:-0.00s"></i><i style="height:59%;animation-delay:-0.11s"></i><i style="height:89%;animation-delay:-0.22s"></i><i style="height:97%;animation-delay:-0.33s"></i><i style="height:82%;animation-delay:-0.44s"></i><i style="height:48%;animation-delay:-0.55s"></i><i style="height:30%;animation-delay:-0.66s"></i><i style="height:70%;animation-delay:-0.77s"></i><i style="height:94%;animation-delay:-0.88s"></i><i style="height:95%;animation-delay:-0.00s"></i><i style="height:74%;animation-delay:-0.11s"></i><i style="height:36%;animation-delay:-0.22s"></i><i style="height:42%;animation-delay:-0.33s"></i><i style="height:78%;animation-delay:-0.44s"></i><i style="height:97%;animation-delay:-0.55s"></i><i style="height:91%;animation-delay:-0.66s"></i><i style="height:64%;animation-delay:-0.77s"></i><i style="height:23%;animation-delay:-0.88s"></i><i style="height:54%;animation-delay:-0.00s"></i><i style="height:86%;animation-delay:-0.11s"></i><i style="height:97%;animation-delay:-0.22s"></i><i style="height:86%;animation-delay:-0.33s"></i><i style="height:53%;animation-delay:-0.44s"></i><i style="height:24%;animation-delay:-0.55s"></i><i style="height:65%;animation-delay:-0.66s"></i><i style="height:92%;animation-delay:-0.77s"></i><i style="height:96%;animation-delay:-0.88s"></i><i style="height:78%;animation-delay:-0.00s"></i><i style="height:42%;animation-delay:-0.11s"></i><i style="height:37%;animation-delay:-0.22s"></i></div></div><div class="rb"><p>Voice login: 94.6% accuracy, 3.8% EER.</p><div class="meta"><span><i style="background:#DA5B0B"></i>Jupyter</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/lms_ezlearn_full_stack" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>lms_ezlearn_full_stack</b></div><div class="pv"><div class="prog"><div>Onboarding<u><i style="width:100%"></i></u></div><div>SCORM module 3<u><i style="width:64%;animation-delay:.3s"></i></u></div><div>Assessment<u><i style="width:30%;animation-delay:.6s"></i></u></div></div></div><div class="rb"><p>Corporate LMS with SCORM courses and progress tracking.</p><div class="meta"><span><i style="background:#e34c26"></i>HTML</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/ticket-management-system" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>ticket-management-system</b></div><div class="pv"><div class="kb"><div></div><div></div><div></div><span class="tk"></span><span class="tk b"></span></div></div><div class="rb"><p>Raise, prioritise and resolve support tickets.</p><div class="meta"><span><i style="background:#f1e05a"></i>JavaScript</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/adaptive_phishing_detection" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>adaptive_phishing_detection</b></div><div class="pv"><div class="url"><div class="bar"><span>http://secure-l0gin-verify.co/acct</span></div><span class="verdict">⚠ phishing</span></div></div><div class="rb"><p>Flags phishing sites from URL features.</p><div class="meta"><span><i style="background:#DA5B0B"></i>Jupyter</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/Bookverse_frontend" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>Bookverse_frontend</b></div><div class="pv"><div class="books"><i style="height:50px;animation-delay:0.00s"></i><i style="height:73px;animation-delay:0.35s"></i><i style="height:62px;animation-delay:0.70s"></i><i style="height:51px;animation-delay:1.05s"></i><i style="height:74px;animation-delay:1.40s"></i><i style="height:63px;animation-delay:1.75s"></i><i style="height:52px;animation-delay:2.10s"></i><i style="height:75px;animation-delay:2.45s"></i><i style="height:64px;animation-delay:2.80s"></i></div></div><div class="rb"><p>Responsive React app for browsing books.</p><div class="meta"><span><i style="background:#f1e05a"></i>JavaScript</span><u>view ↗</u></div></div></a></div>
+  <div class="deck"><a class="card rw" href="https://github.com/Swathilekha/skinverse" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>skinverse</b></div><div class="pv c1"><svg class="face" viewBox="0 0 100 120" fill="none" stroke="var(--accent)" stroke-width="3"><ellipse cx="50" cy="58" rx="32" ry="42"/><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"/></svg><span class="scanline"></span></div><div class="rb"><p>Skin type and acne severity from a face photo.</p><div class="meta"><span><i style="background:#e34c26"></i>HTML</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/Voice_print_authentication" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>Voice_print_authentication</b></div><div class="pv c2"><div class="wv"><i style="height:18%;animation-delay:-0.00s"></i><i style="height:59%;animation-delay:-0.11s"></i><i style="height:89%;animation-delay:-0.22s"></i><i style="height:97%;animation-delay:-0.33s"></i><i style="height:82%;animation-delay:-0.44s"></i><i style="height:48%;animation-delay:-0.55s"></i><i style="height:30%;animation-delay:-0.66s"></i><i style="height:70%;animation-delay:-0.77s"></i><i style="height:94%;animation-delay:-0.88s"></i><i style="height:95%;animation-delay:-0.00s"></i><i style="height:74%;animation-delay:-0.11s"></i><i style="height:36%;animation-delay:-0.22s"></i><i style="height:42%;animation-delay:-0.33s"></i><i style="height:78%;animation-delay:-0.44s"></i><i style="height:97%;animation-delay:-0.55s"></i><i style="height:91%;animation-delay:-0.66s"></i><i style="height:64%;animation-delay:-0.77s"></i><i style="height:23%;animation-delay:-0.88s"></i><i style="height:54%;animation-delay:-0.00s"></i><i style="height:86%;animation-delay:-0.11s"></i><i style="height:97%;animation-delay:-0.22s"></i><i style="height:86%;animation-delay:-0.33s"></i><i style="height:53%;animation-delay:-0.44s"></i><i style="height:24%;animation-delay:-0.55s"></i><i style="height:65%;animation-delay:-0.66s"></i><i style="height:92%;animation-delay:-0.77s"></i><i style="height:96%;animation-delay:-0.88s"></i><i style="height:78%;animation-delay:-0.00s"></i><i style="height:42%;animation-delay:-0.11s"></i><i style="height:37%;animation-delay:-0.22s"></i></div></div><div class="rb"><p>Voice login: 94.6% accuracy, 3.8% EER.</p><div class="meta"><span><i style="background:#DA5B0B"></i>Jupyter</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/lms_ezlearn_full_stack" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>lms_ezlearn_full_stack</b></div><div class="pv c3"><div class="prog"><div>Onboarding<u><i style="width:100%"></i></u></div><div>SCORM module 3<u><i style="width:64%;animation-delay:.3s"></i></u></div><div>Assessment<u><i style="width:30%;animation-delay:.6s"></i></u></div></div></div><div class="rb"><p>Corporate LMS with SCORM courses and progress tracking.</p><div class="meta"><span><i style="background:#e34c26"></i>HTML</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/ticket-management-system" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>ticket-management-system</b></div><div class="pv c4"><div class="kb"><div></div><div></div><div></div><span class="tk"></span><span class="tk b"></span></div></div><div class="rb"><p>Raise, prioritise and resolve support tickets.</p><div class="meta"><span><i style="background:#f1e05a"></i>JavaScript</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/adaptive_phishing_detection" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>adaptive_phishing_detection</b></div><div class="pv c5"><div class="url"><div class="bar"><span>http://secure-l0gin-verify.co/acct</span></div><span class="verdict">⚠ phishing</span></div></div><div class="rb"><p>Flags phishing sites from URL features.</p><div class="meta"><span><i style="background:#DA5B0B"></i>Jupyter</span><u>view ↗</u></div></div></a><a class="card rw" href="https://github.com/Swathilekha/Bookverse_frontend" target="_blank" rel="noopener"><div class="wbar"><i></i><i></i><i></i><b>Bookverse_frontend</b></div><div class="pv c6"><div class="books"><i style="height:50px;animation-delay:0.00s"></i><i style="height:73px;animation-delay:0.35s"></i><i style="height:62px;animation-delay:0.70s"></i><i style="height:51px;animation-delay:1.05s"></i><i style="height:74px;animation-delay:1.40s"></i><i style="height:63px;animation-delay:1.75s"></i><i style="height:52px;animation-delay:2.10s"></i><i style="height:75px;animation-delay:2.45s"></i><i style="height:64px;animation-delay:2.80s"></i></div></div><div class="rb"><p>Responsive React app for browsing books.</p><div class="meta"><span><i style="background:#f1e05a"></i>JavaScript</span><u>view ↗</u></div></div></a></div>
 </section>
 
 <!-- SHIPPED -->
 <section id="work">
-  <div class="lotr" data-lottie="assets/lottie/rocket.json" aria-hidden="true" style="top:clamp(10px,3vw,40px)"></div>
-  <p class="label">Shipped &amp; live</p>
-  <h2>Products I designed and built end to end</h2>
+  <div class="shead"><div><p class="label">Shipped &amp; live</p>
+  <h2>Products I designed and built end to end</h2></div><div class="lotb" data-lottie="assets/lottie/rocket.json" aria-hidden="true"></div></div>
   <div class="accd" id="acc">
     <div class="pan on" tabindex="0"><video src="assets/video/zettatech-scroll.mp4" poster="assets/sites/zettatech-hero.webp" autoplay muted loop playsinline preload="metadata"></video>
       <span class="vlab">Zetta Tech</span>
@@ -938,20 +1017,17 @@ section{position:relative}
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="gtc">
-    <div class="lotm" data-lottie="assets/lottie/mail.json" aria-hidden="true"></div>
-    <div class="soc"><a href="https://github.com/Swathilekha" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/icons/github.svg" alt=""></a><a href="https://www.linkedin.com/in/swathilekha-v" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3 0-3-1.85-3s-2.13 1.45-2.13 2.9V21H10z"/></svg></a></div>
-    <h2 class="git">Get in <span>touch!</span></h2>
-    <div class="row">
+  <div class="gtc3">
+    <div class="soc" style="display:flex;gap:10px"><a href="https://github.com/Swathilekha" target="_blank" rel="noopener" aria-label="GitHub" class="ico2"><img src="assets/icons/github.svg" alt=""></a><a href="https://www.linkedin.com/in/swathilekha-v" target="_blank" rel="noopener" aria-label="LinkedIn" class="ico2"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3 0-3-1.85-3s-2.13 1.45-2.13 2.9V21H10z"/></svg></a><a href="mailto:vkswathilekha@gmail.com" aria-label="Email" class="ico2"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM4 7v.5l8 5 8-5V7l-8 5z"/></svg></a></div>
+    <div class="gstage">
+      <h2 class="git">Get in <span>touch!</span></h2>
       <figure class="polaroid"><img src="assets/img/me-polaroid.webp" alt="Swathilekha V"><figcaption>Swathi · 2026</figcaption></figure>
-      <div>
-        <p class="muted" style="margin-bottom:16px">Open to software engineering, full-stack and applied-AI roles.</p>
-        <div class="lines">
-          <div><code id="em">vkswathilekha@gmail.com</code><button class="copy" type="button" data-copy="em">Copy</button></div>
-          <div><code id="ph">+91 73052 78707</code><button class="copy" type="button" data-copy="ph">Copy</button></div>
-        </div>
-        <div class="pills"><span class="pill2">Chennai, India</span><a class="btn sm" href="Swathilekha_V_Resume.pdf" target="_blank" rel="noopener">Résumé PDF</a><a class="btn ghost sm" href="https://www.linkedin.com/in/swathilekha-v" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-      </div>
+      <span class="stamp"><span>2026<b>CV</b></span></span>
+    </div>
+    <div class="cinfo">
+      <div class="ln"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM4 7v.5l8 5 8-5V7l-8 5z"/></svg></span><code id="em">vkswathilekha@gmail.com</code><button class="copy" type="button" data-copy="em">Copy</button></div>
+      <div class="ln"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><code id="ph">+91 73052 78707</code><button class="copy" type="button" data-copy="ph">Copy</button></div>
+      <div class="ln"><span class="pill2">Chennai, India</span><a class="btn sm" href="Swathilekha_V_Resume.pdf" target="_blank" rel="noopener">Résumé PDF</a><a class="btn ghost sm" href="https://www.linkedin.com/in/swathilekha-v" target="_blank" rel="noopener">LinkedIn ↗</a></div>
     </div>
   </div>
 </section>
@@ -980,7 +1056,7 @@ section{position:relative}
   document.getElementById('code').innerHTML=C.map(function(x,i){return '<div class="cl" style="animation-delay:'+(i*.35).toFixed(2)+'s">'+x+'</div>'}).join('');
 
   // voice wave + embedding points
-  var w=document.getElementById('wave'); for(var j=0;j<64;j++){var e=document.createElement('i');e.style.height=(14+Math.round(Math.abs(Math.sin(j*.5)*Math.cos(j*.19))*82))+'%';e.style.animationDelay=(-(j%11)*.11)+'s';w.appendChild(e);}
+  var w=document.getElementById('wave'); for(var j=0;j<34;j++){var e=document.createElement('i');e.style.height=(14+Math.round(Math.abs(Math.sin(j*.5)*Math.cos(j*.19))*82))+'%';e.style.animationDelay=(-(j%11)*.11)+'s';w.appendChild(e);}
   var P=[[30,30,0],[38,22,0],[25,40,0],[44,34,0],[150,86,0],[160,78,0],[142,94,0],[168,90,0],[40,88,0],[50,96,0],[32,80,0],[110,38,1],[118,30,1],[104,46,1],[124,42,1],[115,50,1],[100,34,1]];
   document.getElementById('pts').innerHTML=P.map(function(p){return '<circle class="'+(p[2]?'me':'pt')+'" cx="'+p[0]+'" cy="'+p[1]+'" r="3.2"/>'}).join('');
   var sc=document.getElementById('spec');
@@ -1009,9 +1085,6 @@ section{position:relative}
   function up(){drag=false;tx=0;ty=0;}
   card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);card.addEventListener('pointerleave',function(){if(!drag){tx=0;ty=0}});
 
-  if(!reduce&&matchMedia('(hover:hover)').matches){document.querySelectorAll('.rw').forEach(function(c){
-    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateX('+(-y*8).toFixed(2)+'deg) rotateY('+(x*10).toFixed(2)+'deg) translateY(-4px)';});
-    c.addEventListener('mouseleave',function(){c.style.transform='';});});}
   document.querySelectorAll('.card').forEach(function(c){c.classList.add('spot');c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});});
   if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);
     var el=en.target,raw=el.dataset.count,num=parseFloat(raw),suf=raw.replace(/[0-9.]/g,''),dec=(raw.split('.')[1]||'').replace(/[^0-9]/g,'').length,t0=performance.now();
@@ -1023,6 +1096,7 @@ section{position:relative}
     pans.forEach(function(p,i){p.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)show(i);});p.addEventListener('click',function(){if(!p.classList.contains('on'))show(i);});p.addEventListener('keydown',function(e){if(e.key==='Enter')show(i);});});
     show(0);}
   if(window.lottie){document.querySelectorAll('[data-lottie]').forEach(function(el){try{window.lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:!reduce,path:el.dataset.lottie});}catch(e){}});}
+  document.querySelectorAll('.xj').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('open')}});});
   document.querySelectorAll('.copy').forEach(function(btn){btn.addEventListener('click',function(){
     var el=document.getElementById(btn.dataset.copy),t=el.textContent.trim();
     var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1600)};
