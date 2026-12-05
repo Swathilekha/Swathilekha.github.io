@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Swathilekha V - Full-Stack Developer & UI Designer">
+<meta property="og:image" content="https://swathilekha.github.io/assets/sites/zettatech-hero.webp">
+<title>Swathilekha V Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfolio of Swathilekha V, software engineer working on full-stack and applied AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Mrs+Saint+Delafield&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a printed-portfolio scroll pinned to a grey studio wall. Each project is one dense "board":
+   logo seal + spec cards on one side, device mockup + photo collage on the other, then an object mockup and a performance strip. */
+:root{
+  --wall:#E9E9E6; --board:#F6F6F4; --card:#E4E4E0; --surface:#FFFFFF; --ink:#121212; --text2:#30302C; --mute:#5C5C57; --line:#D2D2CD;
+  --on-ink:#FFFFFF; --accent:#D9481F; --blue:#2448C9; --green:#2E9A5B;
+  --icon:none; --icon-inv:invert(1); --dots:rgba(0,0,0,.09); --shadow:rgba(0,0,0,.35);
+  --f-display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --f-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-script:"Mrs Saint Delafield","Snell Roundhand","Brush Script MT",cursive;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:24px; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --wall:#0A0A0B; --board:#141416; --card:#1F1F22; --surface:#26262A; --ink:#F2F2EE; --text2:#CFCFC9; --mute:#9C9C95; --line:#34343A;
+  --on-ink:#121212; --accent:#FF6A3D; --blue:#7C9BFF; --green:#4CC27E; --icon:invert(1); --icon-inv:none; --dots:rgba(255,255,255,.07); --shadow:rgba(0,0,0,.8); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --wall:#0A0A0B; --board:#141416; --card:#1F1F22; --surface:#26262A; --ink:#F2F2EE; --text2:#CFCFC9; --mute:#9C9C95; --line:#34343A;
+  --on-ink:#121212; --accent:#FF6A3D; --blue:#7C9BFF; --green:#4CC27E; --icon:invert(1); --icon-inv:none; --dots:rgba(255,255,255,.07); --shadow:rgba(0,0,0,.8); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--wall);background-image:radial-gradient(var(--dots) 1px,transparent 1.2px);background-size:22px 22px;transition:background-color .4s;color:var(--ink);font:400 15px/1.55 var(--f-body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;display:grid;gap:22px}
+
+/* ---------- nav ---------- */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;max-width:1200px;margin:0 auto;padding-block:14px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;background:color-mix(in srgb,var(--wall) 90%,transparent);backdrop-filter:blur(8px);
+  font:700 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase}
+nav.top a{text-decoration:none;padding:6px 0;border-bottom:1.5px solid transparent}
+nav.top a:hover{border-color:var(--ink)}
+.dots{display:flex;gap:5px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--ink)}
+
+/* ---------- shared ---------- */
+.board{transition:background-color .4s;background:var(--board);border-radius:var(--r);padding:clamp(20px,3.6vw,44px);box-shadow:0 24px 50px -40px var(--shadow)}
+.h2{font:400 clamp(34px,6vw,72px)/.9 var(--f-display);letter-spacing:-.03em;margin:0;text-transform:uppercase;text-wrap:balance}
+.script{font:400 clamp(28px,4vw,46px)/1 var(--f-script);color:var(--mute)}
+.kicker{font:700 11px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:5px 14px;font:600 11.5px/1.3 var(--f-body);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.pill.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.ph{background:linear-gradient(135deg,#d9d4cc,#bfc6c9);border-radius:14px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(30px,5vw,64px) clamp(26px,4vw,44px);text-align:center;position:relative;overflow:hidden}
+.hero .word{container-type:inline-size}
+.hero h1{font:400 14.4cqi/.86 var(--f-display);letter-spacing:-.035em;margin:0;white-space:nowrap}
+.hero .sig{font:400 clamp(44px,9.6vw,132px)/1 var(--f-script);color:var(--accent);margin:-.36em 0 0 16%;transform:rotate(-5deg);position:relative}
+.hero .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,4vw,52px);align-items:start}
+.float{position:absolute;display:grid;place-items:center;gap:3px;background:#fff;border-radius:14px;box-shadow:0 10px 22px -12px rgba(0,0,0,.35);
+  font:700 11px/1 var(--f-body);padding:9px 11px;animation:bob 5s ease-in-out infinite}
+.float b{font:400 17px/1 var(--f-display)}
+.float img{width:22px;height:22px}
+.f1{left:6%;top:10%}.f2{right:6%;top:24%;animation-delay:-1.7s}.f3{left:7%;bottom:10%;animation-delay:-3.2s}.f4{right:8%;bottom:16%;animation-delay:-2.4s}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.about .txt{display:grid;gap:14px;min-width:0}
+.about p{margin:0;max-width:60ch;color:var(--text2);font-size:16px}
+.connect{display:grid;gap:8px;margin-top:4px}
+.connect h4{margin:0;font:800 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
+.connect div{display:flex;align-items:center;gap:10px;font-size:14px}
+.ic{width:28px;height:28px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none}
+.ic svg{width:14px;height:14px;fill:var(--on-ink)}
+.socials{display:flex;gap:8px}
+.socials a{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.socials a:hover{background:var(--accent)}
+.socials img,.socials svg{width:15px;height:15px;filter:var(--icon-inv)}
+.socials svg{fill:var(--on-ink);filter:none}
+
+/* ---------- theme toggle ---------- */
+.theme{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.theme svg{width:18px;height:18px}
+.theme .sun{display:none}
+:root[data-theme="dark"] .theme .sun{display:block}:root[data-theme="dark"] .theme .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme .sun{display:block}:root:not([data-theme="light"]) .theme .moon{display:none}}
+.navr{display:flex;align-items:center;gap:18px}
+
+/* ---------- ID card on a lanyard ---------- */
+.idwrap{position:relative;height:clamp(470px,52vw,560px);margin-top:calc(-1 * clamp(20px,3.6vw,44px));perspective:1100px;touch-action:none}
+.idrig{position:absolute;left:50%;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.strap{position:absolute;left:-11px;top:0;width:22px;height:clamp(120px,13vw,150px);background:linear-gradient(90deg,#0c0c0c,#2a2a2a 45%,#111);border-radius:0 0 4px 4px;box-shadow:0 6px 12px -6px rgba(0,0,0,.6)}
+.strap::after{content:"SWATHI · ZETTA · VIT · SWATHI · ZETTA";position:absolute;left:50%;top:10px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font:700 8px/1 var(--f-mono);letter-spacing:.2em;color:#777}
+.clip{position:absolute;left:-15px;top:calc(clamp(120px,13vw,150px) - 6px);width:30px;height:30px;border-radius:6px 6px 10px 10px;background:linear-gradient(#5a5a5a,#1c1c1c);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.clip::after{content:"";position:absolute;left:9px;right:9px;bottom:-9px;height:12px;border:3px solid #3a3a3a;border-top:none;border-radius:0 0 8px 8px}
+.idcard{position:absolute;left:calc(-1 * clamp(130px,15vw,160px));top:calc(clamp(120px,13vw,150px) + 30px);width:clamp(260px,30vw,320px);border-radius:20px;overflow:hidden;
+  background:var(--surface);color:var(--ink);box-shadow:0 40px 60px -30px var(--shadow),0 0 0 1px var(--line);transform-style:preserve-3d;cursor:grab;user-select:none;-webkit-user-select:none}
+.idcard:active{cursor:grabbing}
+.idtop{height:clamp(96px,11vw,118px);background:linear-gradient(120deg,#D9481F 0%,#F08A5D 38%,#F7D2BF 62%,#FFFFFF 100%);position:relative}
+.idtop::before{content:"";position:absolute;left:50%;top:12px;width:58px;height:9px;border-radius:9px;background:var(--wall);transform:translateX(-50%);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.idtop .sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,transparent 60%);transform:translateX(var(--sx,-60%));transition:transform .2s}
+.idtop .org{position:absolute;left:14px;bottom:10px;font:800 9px/1 var(--f-body);letter-spacing:.2em;color:#fff;text-transform:uppercase}
+.idtop .yr{position:absolute;right:14px;bottom:10px;font:700 9px/1 var(--f-mono);color:#8a3a20}
+.idphoto{width:clamp(96px,11vw,116px);aspect-ratio:1;border-radius:50%;overflow:hidden;margin:calc(-1 * clamp(52px,6vw,62px)) auto 0;position:relative;border:4px solid var(--surface);box-shadow:0 0 0 2px var(--accent),0 12px 22px -12px rgba(0,0,0,.5);background:#fff}
+.idphoto img{width:100%;height:100%;object-fit:cover}
+.idbody{padding:12px 18px 16px;text-align:center}
+.idbody h3{margin:4px 0 2px;font:800 18px/1.1 var(--f-body)}
+.idbody .rl{font:600 11px/1.3 var(--f-body);color:var(--mute)}
+.idgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;text-align:left;margin:14px 0 12px;padding-top:12px;border-top:1px dashed var(--line)}
+.idgrid span{display:block;font:700 8.5px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.idgrid b{font:700 11.5px/1.25 var(--f-body)}
+.idgrid .ok{color:var(--green)}
+.idgrid .ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:5px;vertical-align:1px}
+.idfoot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.barcode{height:30px;flex:1;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);opacity:.85}
+.idfoot code{font:700 9.5px/1.2 var(--f-mono);color:var(--mute);text-align:right}
+.idhint{position:absolute;left:0;right:0;bottom:0;text-align:center;font:500 11px/1 var(--f-body);color:var(--mute)}
+
+/* ---------- live products ---------- */
+.live-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+.badge-e2e{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--on-ink);border-radius:999px;padding:7px 14px;font:700 11px/1.2 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.badge-e2e::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 30%,transparent)}
+.prod{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:center;padding-top:clamp(18px,2.4vw,28px);border-top:1.5px solid var(--line)}
+.prod.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.prod.flip .pspec{order:2}
+.pspec{display:grid;gap:12px;min-width:0}
+.pspec h3{margin:0;font:400 clamp(30px,4.2vw,52px)/.92 var(--f-display);letter-spacing:-.03em;text-transform:uppercase}
+.pspec .tag{font:600 14px/1.45 var(--f-body);color:var(--text2);margin:0}
+.visit{justify-self:start;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--accent);color:#fff;border-radius:999px;padding:9px 16px;font:700 12px/1 var(--f-body);letter-spacing:.06em}
+.visit:hover{filter:brightness(1.08)}
+.visit.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.roles{display:flex;flex-wrap:wrap;gap:6px}
+.roles span{border:1.5px solid var(--ink);border-radius:999px;padding:4px 10px;font:700 10.5px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.roles span.on{background:var(--ink);color:var(--on-ink)}
+.stackrow{display:flex;flex-wrap:wrap;gap:6px}
+.stackrow span{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:9px;padding:5px 9px;font:600 11.5px/1 var(--f-mono)}
+.stackrow img{width:14px;height:14px;filter:var(--icon)}
+.pvis{position:relative;min-width:0;padding:0 0 clamp(30px,4vw,48px)}
+.browser{background:#111;border-radius:12px;padding:0 0 0;overflow:hidden;box-shadow:0 34px 60px -34px var(--shadow)}
+.bbar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#1d1d1f}
+.bbar i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.bbar i:nth-child(2){background:#febc2e}.bbar i:nth-child(3){background:#28c840}
+.bbar span{margin-left:10px;flex:1;background:#2c2c2f;color:#cfcfcf;border-radius:6px;padding:4px 10px;font:500 11px/1 var(--f-mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser video,.browser img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#f4f4f2}
+.pvis .phone{position:absolute;right:-6px;bottom:0;width:clamp(110px,12vw,150px);z-index:3}
+.pvis .phone .screen img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pvis .float-shot{position:absolute;left:-10px;bottom:0;width:44%;z-index:2;border-radius:12px;overflow:hidden;box-shadow:0 26px 40px -22px var(--shadow);border:1px solid var(--line)}
+.pvis .float-shot img,.pvis .float-shot video{display:block;width:100%}
+.live-note{font:500 11px/1.4 var(--f-body);color:var(--mute)}
+
+/* ---------- engineering ---------- */
+.eng{display:grid;gap:clamp(20px,3vw,32px)}
+.eng-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.6vw,28px)}
+.diagram{background:var(--surface);border-radius:18px;padding:18px;display:grid;gap:12px;box-shadow:0 1px 0 var(--line)}
+.diagram h4{margin:0;font:800 12px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.tier{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.node{background:var(--card);border-radius:10px;padding:8px 11px;font:700 11.5px/1.15 var(--f-mono);text-align:center;display:flex;align-items:center;gap:6px}
+.node img{width:14px;height:14px;filter:var(--icon)}
+.node.svc{border:1.5px dashed var(--line);background:transparent}
+.node.k8s{outline:1.5px solid var(--blue);outline-offset:3px}
+.flow{height:22px;position:relative;margin:0 auto;width:2px;background:var(--line)}
+.flow::after{content:"";position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:50%;background:var(--accent);animation:drop 1.6s linear infinite}
+@keyframes drop{to{top:100%}}
+.cluster{border:1.5px solid var(--blue);border-radius:14px;padding:12px 10px 10px;position:relative;display:grid;gap:8px}
+.cluster>span{position:absolute;top:-9px;left:12px;background:var(--surface);padding:0 6px;font:700 10px/1.4 var(--f-mono);color:var(--blue)}
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;position:relative}
+.stage-s{background:var(--card);border-radius:12px;padding:10px 8px;text-align:center;display:grid;gap:6px;justify-items:center;font:700 11px/1.2 var(--f-body);position:relative;animation:lit 6s infinite}
+.stage-s img{width:20px;height:20px;filter:var(--icon)}
+.stage-s small{font:500 9.5px/1.2 var(--f-mono);color:var(--mute)}
+.stage-s:nth-child(1){animation-delay:0s}.stage-s:nth-child(2){animation-delay:1.2s}.stage-s:nth-child(3){animation-delay:2.4s}.stage-s:nth-child(4){animation-delay:3.6s}.stage-s:nth-child(5){animation-delay:4.8s}
+@keyframes lit{0%,16%{box-shadow:0 0 0 2px var(--green);background:color-mix(in srgb,var(--green) 14%,var(--card))}22%,100%{box-shadow:none}}
+.checks{display:grid;gap:6px;font:500 12px/1.3 var(--f-mono)}
+.checks div{display:flex;justify-content:space-between;gap:10px;background:var(--card);border-radius:8px;padding:7px 10px}
+.checks b{color:var(--green)}
+.practice{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.practice .box h4{display:flex;align-items:center;gap:8px}
+.practice .box img{width:18px;height:18px;filter:var(--icon)}
+
+/* ---------- repos ---------- */
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.repo{display:grid;gap:8px;align-content:start;text-decoration:none;background:var(--surface);border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 var(--line);transition:transform .2s}
+.repo:hover{transform:translateY(-3px)}
+.repo b{font:700 14px/1.2 var(--f-mono);display:flex;align-items:center;gap:8px}
+.repo b img{width:16px;height:16px;filter:var(--icon)}
+.repo p{margin:0;font-size:12.8px;line-height:1.45;color:var(--text2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lang{font:600 11px/1 var(--f-body);color:var(--mute);display:flex;align-items:center;gap:6px}
+.lang i{width:9px;height:9px;border-radius:50%}
+
+/* ---------- reel tiles (no stock) ---------- */
+.gt{position:relative;display:grid;place-items:end start;padding:9px;color:#fff;font:800 12px/1.15 var(--f-body);border-radius:14px;overflow:hidden}
+.gt::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.45),transparent 40%);animation:drift 8s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(12%,10%)}}
+.g1{background:linear-gradient(150deg,#ff9a62,#d9481f 55%,#5a1a0b)}.g2{background:linear-gradient(160deg,#9fd3c7,#2f7f78 55%,#0f2c2b)}
+.g3{background:linear-gradient(160deg,#c7b8ff,#5b4bd1 55%,#1d1650)}.g4{background:linear-gradient(160deg,#ffe08a,#d39b1d 55%,#4a3305)}
+.g5{background:linear-gradient(160deg,#ffb3c7,#d0436d 55%,#4a0f22)}.g6{background:linear-gradient(160deg,#a9d0ff,#2b6fd6 55%,#0c2350)}
+.gt span{position:relative}
+.steps{display:grid;gap:8px}
+.step{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;background:var(--surface);border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 1px 0 var(--line);animation:lit 7.5s infinite}
+.step:nth-child(2){animation-delay:1.5s}.step:nth-child(3){animation-delay:3s}.step:nth-child(4){animation-delay:4.5s}.step:nth-child(5){animation-delay:6s}
+.step i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:700 12px/1 var(--f-mono);font-style:normal;background:var(--ink);color:var(--on-ink)}
+.step small{font:600 10.5px/1 var(--f-mono);color:var(--mute)}
+.cvbtn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--ink);color:var(--on-ink);border-radius:999px;padding:9px 16px;font:700 12px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+
+/* ---------- skills ---------- */
+.skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,52px)}
+.skills .h2{font-size:clamp(32px,4.4vw,56px)}
+.certs{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.certs li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;font:800 13.5px/1.25 var(--f-body);text-transform:uppercase}
+.certs small{display:block;font:500 12px/1.3 var(--f-body);text-transform:none;color:var(--mute);margin-top:2px}
+.badge{width:34px;height:34px}
+.groups{display:grid;gap:7px;margin-top:20px;font-size:13.5px}
+.groups div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;border-top:1px solid var(--line);padding-top:7px}
+.groups b{font:700 10.5px/1.7 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.logos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-content:start}
+.logo{background:var(--surface);border-radius:14px;padding:12px 8px;display:grid;justify-items:center;gap:7px;text-align:center;font:700 12px/1.1 var(--f-body);
+  box-shadow:0 1px 0 var(--line);transition:transform .2s}
+.logo:hover{transform:translateY(-3px)}
+.logo img{width:28px;height:28px;filter:var(--icon)}
+.plat img{filter:var(--icon)}
+.logo small{font:500 10px/1 var(--f-mono);color:var(--mute)}
+.logo.hot{background:var(--ink);color:var(--on-ink)}.logo.hot small{color:var(--accent)}
+.logo.hot img{filter:var(--icon-inv)}
+
+/* ---------- projects index ---------- */
+.idx{display:grid;gap:22px;position:relative}
+.idx-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px}
+.folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.folder{text-decoration:none;display:grid;gap:10px;justify-items:center;text-align:center;font:800 11.5px/1.25 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
+.fd{width:100%;aspect-ratio:1.3;position:relative;transition:transform .25s}
+.fd svg{width:100%;height:100%;position:relative}
+.fd .peek{position:absolute;left:14%;right:14%;top:12%;height:46%;border-radius:6px;overflow:hidden;transition:transform .3s;box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
+.fd .peek img{width:100%;height:100%;object-fit:cover}
+.fd .front{position:absolute;inset:0}
+.folder:hover .fd{transform:translateY(-6px)}
+.folder:hover .peek{transform:translateY(-16px) rotate(-3deg)}
+.hint{position:absolute;right:clamp(20px,3.6vw,44px);top:clamp(70px,9vw,110px);display:flex;align-items:center;gap:6px;font:500 11px/1.2 var(--f-body);color:var(--mute)}
+.hint svg{width:18px;height:18px}
+
+/* ---------- project board ---------- */
+.proj{display:grid;gap:clamp(22px,3vw,34px);scroll-margin-top:70px}
+.proj-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:stretch}
+.proj-top.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.proj-top.flip .spec{order:2}
+.spec{display:grid;gap:12px;align-content:start;min-width:0}
+.spec h3{font:400 clamp(30px,4.4vw,56px)/.9 var(--f-display);letter-spacing:-.03em;margin:0;text-transform:uppercase;text-wrap:balance}
+.seal{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;align-content:center;text-align:center;font:400 22px/1 var(--f-display);flex:none;
+  box-shadow:inset 0 0 0 6px var(--board),inset 0 0 0 7px var(--line)}
+.seal small{display:block;font:600 7.5px/1.1 var(--f-body);letter-spacing:.14em;margin-top:3px}
+.titlerow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.box{background:var(--card);border-radius:16px;padding:14px 16px;display:grid;gap:7px;font-size:13.5px;line-height:1.5;color:var(--text2)}
+.box h4{margin:0;font:800 12px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.box dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0}
+.box dt{font-weight:700;color:var(--ink)}
+.box dd{margin:0}
+.box ul{margin:0;padding-left:17px;display:grid;gap:3px}
+.box p{margin:0}
+.plat{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.plat img{width:18px;height:18px}
+
+/* visual column: device + collage side by side, always filled */
+.vis{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:stretch;min-width:0}
+.collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(56px,1fr);grid-auto-flow:dense;gap:10px}
+.collage .ph{box-shadow:0 12px 22px -16px rgba(0,0,0,.45)}
+.s2{grid-row:span 2}.s3{grid-row:span 3}.s4{grid-row:span 4}.c2{grid-column:span 2}
+
+/* phone */
+.phone{width:clamp(150px,17vw,210px);aspect-ratio:9/19.2;border-radius:30px;background:#0e0e0e;padding:6px;position:relative;box-shadow:0 30px 44px -26px rgba(0,0,0,.6);align-self:center}
+.phone::before{content:"";position:absolute;top:12px;left:50%;width:32%;height:10px;border-radius:10px;background:#000;transform:translateX(-50%);z-index:5}
+.screen{width:100%;height:100%;border-radius:24px;overflow:hidden;position:relative;background:#f7f7f5;font:500 10px/1.25 var(--f-body);color:#1b1b1b}
+.ui{position:absolute;inset:0;display:flex;flex-direction:column}
+.ui-hero{height:34%;position:relative;flex:none;border-radius:0}
+.ui-hero b{position:absolute;left:10px;bottom:9px;color:#fff;font:800 13px/1.1 var(--f-body);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.ui-body{padding:8px;display:grid;gap:6px}
+.card{background:#fff;border-radius:10px;padding:7px;display:grid;grid-template-columns:30px 1fr;gap:7px;align-items:center;box-shadow:0 1px 0 #e5e5e1}
+.card img,.card .th{width:30px;height:30px;border-radius:7px;object-fit:cover;background:var(--card)}
+.card b{display:block;font-weight:700;font-size:9.5px}
+.st{display:inline-block;margin-top:3px;border-radius:999px;padding:2px 6px;font:700 7.5px/1.2 var(--f-body);letter-spacing:.05em}
+.st.a{background:#ffe3d8;color:#a33212}.st.b{background:#dff1e6;color:#1c6b3d}.st.c{background:#e4e8ff;color:#2f3d9e}
+.tabbar{margin-top:auto;display:flex;justify-content:space-around;padding:8px 6px 12px;border-top:1px solid #e6e6e2}
+.tabbar i{width:14px;height:14px;border-radius:4px;background:#cfcfcb}.tabbar i:first-child{background:var(--ink)}
+
+/* sub-campaign row */
+.sub{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:clamp(14px,2.4vw,28px);align-items:center}
+.sub h3{grid-column:1/-1;text-align:center;font:400 clamp(24px,3.4vw,40px)/1 var(--f-display);letter-spacing:-.02em;margin:0;text-transform:uppercase}
+.sub h3 em{display:block;font:400 clamp(22px,2.6vw,32px)/.8 var(--f-script);text-transform:none;color:var(--mute);letter-spacing:0;margin-top:2px}
+.subcol{display:grid;gap:12px;min-width:0}
+
+/* tote bag */
+.tote{position:relative;width:min(100%,330px);aspect-ratio:.86;margin:0 auto}
+.tote .items{position:absolute;left:12%;right:12%;top:2%;height:50%}
+.tote .items .ph{position:absolute;width:44%;aspect-ratio:.72;border-radius:10px;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}
+.tote .items .ph:nth-child(1){left:0;top:16%;transform:rotate(-14deg)}
+.tote .items .ph:nth-child(2){left:28%;top:0;transform:rotate(3deg);z-index:2}
+.tote .items .ph:nth-child(3){right:0;top:12%;transform:rotate(15deg)}
+.tote .bag{position:absolute;left:4%;right:4%;bottom:0;height:62%;z-index:3;
+  background:radial-gradient(120% 80% at 30% 20%,#fbf8f1,#efe9dc 60%,#e2dac8);border-radius:6px 6px 14px 14px;
+  box-shadow:0 28px 40px -24px rgba(0,0,0,.55),inset 0 -14px 24px -18px rgba(0,0,0,.25);display:grid;place-items:center;text-align:center}
+.tote .bag::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.35;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(120,100,70,.12) 2px 3px),repeating-linear-gradient(90deg,transparent 0 2px,rgba(120,100,70,.1) 2px 3px)}
+.tote .bag span{font:400 clamp(20px,2.6vw,30px)/1 var(--f-display);letter-spacing:.02em;position:relative}
+.tote .bag small{display:block;font:400 22px/1 var(--f-script);color:var(--mute);margin-top:4px;position:relative}
+.tote .handle{position:absolute;z-index:4;bottom:56%;width:26%;height:30%;border:9px solid #e9e2d2;border-bottom:none;border-radius:60px 60px 0 0}
+.tote .handle.l{left:14%}.tote .handle.r{right:14%}
+
+/* laptop */
+.laptop{width:100%;max-width:560px;margin:0 auto;position:relative}
+.lid{background:#141414;border-radius:16px 16px 6px 6px;padding:10px 10px 14px}
+.lscreen{color:#121212;background:#fafaf8;border-radius:8px;overflow:hidden;aspect-ratio:16/10;position:relative}
+.lbase{height:12px;filter:brightness(var(--lb,1));margin:0 -6%;background:linear-gradient(#dcdcd8,#b8b8b4);border-radius:0 0 18px 18px}
+.chipf{position:absolute;z-index:3;background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;font:700 11px/1 var(--f-mono);box-shadow:0 12px 20px -12px rgba(0,0,0,.45);animation:bob 6s ease-in-out infinite;white-space:nowrap}
+
+/* performance strip */
+.perf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(16px,3vw,36px);align-items:center}
+.perf-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.post{display:grid;gap:7px;min-width:0}
+.post .lbl{font:700 10.5px/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:center}
+.post .ph{aspect-ratio:4/5;position:relative}
+.post .ph b{position:absolute;left:9px;right:9px;bottom:9px;color:#fff;font:800 12.5px/1.15 var(--f-body);text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.nums{display:grid;grid-template-columns:repeat(2,auto);gap:16px 28px}
+.nums div{text-align:right}
+.nums b{display:block;font:400 clamp(28px,3.6vw,44px)/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nums span{font:600 10.5px/1.3 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.perf h3{grid-column:1/-1;margin:0;text-align:center;font:400 clamp(24px,3.2vw,38px)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.02em}
+.perf h3 em{display:block;font:400 clamp(22px,2.6vw,30px)/.8 var(--f-script);text-transform:none;color:var(--mute);letter-spacing:0;margin-top:2px}
+
+/* kanban */
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--surface);border-radius:16px;padding:10px;box-shadow:0 20px 34px -24px rgba(0,0,0,.4)}
+.col{display:grid;gap:6px;align-content:start}
+.col h5{margin:0 0 2px;font:800 9.5px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.tk{background:var(--board);border-radius:8px;padding:7px;font-size:10.5px;line-height:1.25;border-left:3px solid var(--line)}
+.tk.hot{border-color:var(--accent)}.tk.ok{border-color:#2e9a5b}.tk.dev{border-color:var(--blue)}
+
+/* pipeline */
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pipe span{background:var(--surface);border-radius:10px;padding:8px 11px;font:700 11.5px/1 var(--f-mono);box-shadow:0 1px 0 var(--line)}
+.pipe i{width:16px;height:2px;background:var(--ink);position:relative}
+.pipe i::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--ink);border-top:4px solid transparent;border-bottom:4px solid transparent}
+
+/* misc ui */
+.scanface{position:relative;height:56%;background:linear-gradient(180deg,#f3e6dc,#e8d3c4);display:grid;place-items:center;overflow:hidden;flex:none}
+.scanface svg{width:62%;height:auto}
+.scanline{position:absolute;left:0;right:0;height:2px;background:var(--accent);box-shadow:0 0 12px 2px rgba(217,72,31,.6);animation:scan 2.6s ease-in-out infinite}
+@keyframes scan{0%,100%{top:12%}50%{top:86%}}
+.meter{height:6px;border-radius:6px;background:#e1e1dd;overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;background:var(--ink);border-radius:6px}
+.wave{display:flex;align-items:center;gap:2px;height:100%}
+.wave i{flex:1;background:var(--blue);border-radius:2px;animation:eq 1.2s ease-in-out infinite}
+@keyframes eq{50%{transform:scaleY(.35)}}
+.gauges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gauge{background:var(--surface);border-radius:14px;padding:12px;display:grid;gap:2px;box-shadow:0 1px 0 var(--line)}
+.gauge span{font:700 10px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.gauge b{font:400 26px/1.1 var(--f-display)}
+.gauge .meter i{background:var(--green)}
+.reelgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.reelgrid .ph{border-radius:0;aspect-ratio:9/14;position:relative}
+.reelgrid .ph::after{content:"▶ " attr(data-v);position:absolute;left:4px;bottom:3px;color:#fff;font:700 7.5px/1 var(--f-mono);text-shadow:0 1px 4px #000}
+
+/* experience */
+.exp{display:grid;gap:16px}
+.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;border-top:1.5px solid var(--ink);padding-top:14px}
+.job .when{font:600 12px/1.4 var(--f-mono);color:var(--mute)}
+.job.now .when{color:var(--accent)}
+.job h4{margin:0;font:800 17px/1.25 var(--f-body)}
+.job h4 em{font-style:normal;color:var(--mute);font-weight:600}
+.job p{margin:5px 0 0;max-width:76ch;color:var(--text2);font-size:14.5px}
+
+/* contact */
+.contact{display:grid;justify-items:center;gap:20px;text-align:center;padding-block:clamp(34px,6vw,70px)}
+.git{font:400 clamp(30px,8vw,104px)/1 var(--f-display);letter-spacing:-.03em;text-transform:uppercase;background:var(--surface);border-radius:999px;padding:.18em .55em .2em;margin:0;max-width:100%;text-wrap:balance;box-shadow:0 26px 40px -30px var(--shadow)}
+.contact .row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;text-align:left}
+.polaroid{width:clamp(150px,20vw,210px);background:#fff;padding:10px 10px 36px;transform:rotate(-6deg);box-shadow:0 22px 34px -18px rgba(0,0,0,.45);position:relative;margin:0}
+.polaroid img{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:50% 20%}
+.polaroid figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 24px/1 var(--f-script)}
+.lines{display:grid;gap:10px;font-size:15px}
+.lines div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lines code{font:500 14px/1.4 var(--f-mono);user-select:all;overflow-wrap:anywhere}
+.copy{font:700 10.5px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:7px 11px;cursor:pointer;color:var(--ink)}
+.copy:hover{background:var(--ink);color:var(--on-ink)}
+footer{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute)}
+
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* ---------- responsive ---------- */
+@media (max-width:960px){
+  .prod,.prod.flip,.eng-grid{grid-template-columns:minmax(0,1fr)}
+  .prod.flip .pspec{order:0}
+  .practice{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .repos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .logos{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .about,.skills,.proj-top,.proj-top.flip{grid-template-columns:minmax(0,1fr)}
+  .proj-top.flip .spec{order:0}
+  .sub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sub .subcol.mid{grid-column:1/-1;order:-1}
+  .sub h3{order:-2}
+  .perf{grid-template-columns:minmax(0,1fr)}
+  .nums{grid-template-columns:repeat(4,auto);justify-content:start}.nums div{text-align:left}
+  .folders{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+  .hint{display:none}
+}
+@media (max-width:600px){
+  .repos,.practice{grid-template-columns:minmax(0,1fr)}
+  .pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pvis .phone{width:96px;right:-2px}
+  .pvis .float-shot{width:52%}
+  nav.top .hide-sm{display:none}
+  .vis,.vis.split{grid-template-columns:minmax(0,1fr)!important}
+  .vis .phone{margin:0 auto}
+  .collage{grid-auto-rows:64px}
+  .sub{grid-template-columns:minmax(0,1fr)}
+  .perf-shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums{grid-template-columns:repeat(2,auto)}
+  .logos{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .kanban{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job{grid-template-columns:minmax(0,1fr);gap:4px}
+  .contact .row{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .lines div{justify-content:center}
+  .groups div{grid-template-columns:minmax(0,1fr);gap:1px}
+  .hero .sig{margin-left:6%}
+  .chipf{display:none}
+}
+</style>
+
+<nav class="top" aria-label="Sections">
+  <a href="#about">About</a>
+  <a href="#skills" class="hide-sm">Skills</a>
+  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  <a href="#work">Work</a>
+  <a href="#projects" class="hide-sm">Projects</a>
+  <span class="navr"><a href="#contact">Contact</a>
+  <button class="theme" id="theme" type="button" aria-label="Switch light or dark mode">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button></span>
+</nav>
+
+<main class="wrap">
+
+<!-- ===== HERO ===== -->
+<header class="board hero">
+  <div class="word"><h1>PORTFOLIO</h1></div>
+  <div class="sig">Swathilekha V</div>
+  <div class="meta">
+    <span class="pill">2026</span>
+    <span class="pill">Full-Stack Developer</span>
+    <span class="pill">UI Designer</span>
+    <span class="pill">Applied AI</span>
+    <span class="pill live">4 products live</span>
+  </div>
+  <div class="meta"><a class="cvbtn" href="Swathilekha_V_Resume.pdf" target="_blank" rel="noopener">Download résumé ↓</a></div>
+</header>
+
+<!-- ===== ABOUT ===== -->
+<section class="board about" id="about">
+  <div class="idwrap" id="idwrap">
+    <div class="idrig" id="idrig">
+      <div class="strap"></div><div class="clip"></div>
+      <div class="idcard" id="idcard" role="img" aria-label="ID card: Swathilekha V, Software Engineer">
+        <div class="idtop"><span class="sheen"></span><span class="org">2026</span><span class="yr">ID 07</span></div>
+        <div class="idphoto"><img src="assets/img/me-round.webp" alt="Swathilekha V" draggable="false"></div>
+        <div class="idbody">
+          <h3>Swathilekha V</h3>
+          <div class="rl">Software Engineer · Full-Stack &amp; Applied AI</div>
+          <div class="idgrid">
+            <div><span>Specialty</span><b>Full-Stack · AI/ML</b></div>
+            <div><span>Location</span><b>Chennai, IN</b></div>
+            <div><span>Currently</span><b>Zetta Tech</b></div>
+            <div><span>Education</span><b>VIT · M.Tech '27</b></div>
+          </div>
+          <div class="idfoot"><span class="barcode"></span><code>SW-2027<br>VIT·CHN</code></div>
+        </div>
+      </div>
+    </div>
+    <div class="idhint">drag the card</div>
+  </div>
+  <div class="txt">
+    <h2 class="h2">About me</h2>
+    <div class="script">Hi there, I'm Swathi!</div>
+    <p>I'm a full-stack developer and UI designer studying for an Integrated M.Tech in Software Engineering at VIT Chennai (CGPA 8.93). At <b>Zetta Tech</b> I've designed and built <b>four live web platforms end to end</b>: zettatech.in, bullionwale.com, its live rate desk and coinsandbars.in. That covers everything from the first Figma frame to React/Next.js frontends, APIs, Docker, Kubernetes and CI/CD.</p>
+    <p>I also run production support for a real-estate CRM that agents use every day, and I build AI workflows with <b>Claude Opus 5.5</b>; videos from those reached <b>millions of views</b>.</p>
+    <div class="connect">
+      <h4>Let's connect!</h4>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM4 7v.5l8 5 8-5V7l-8 5z"/></svg></span><span>vkswathilekha@gmail.com</span></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><span>+91 73052 78707</span></div>
+      <div class="socials">
+        <a href="https://github.com/Swathilekha" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/icons/github.svg" alt=""></a>
+        <a href="https://www.linkedin.com/in/swathilekha-v" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3 0-3-1.85-3s-2.13 1.45-2.13 2.9V21H10z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LIVE PRODUCTS ===== -->
+<section class="board proj" id="work">
+  <div class="live-head">
+    <div><h2 class="h2">Shipped &amp; Live</h2><div class="script">built end to end, by me</div></div>
+    <span class="badge-e2e">Designed &amp; developed end to end</span>
+  </div>
+
+  <article class="prod">
+    <div class="pspec">
+      <h3>Zetta Tech</h3>
+      <p class="tag">Marketing site for an AI-native CRM for real-estate sales teams. The product story is told through live, animated UI demos: a lead lands, the AI agent calls in Tamil, the lead gets qualified, and the call is scored.</p>
+      <div class="roles"><span class="on">UI/UX design</span><span class="on">Frontend</span><span class="on">Backend</span><span class="on">DevOps</span><span class="on">Testing</span></div>
+      <div class="stackrow"><span><img src="assets/icons/react.svg" alt="">React</span><span><img src="assets/icons/vercel.svg" alt="">Vercel</span><span>Vite</span><span>CSS animation</span><span><img src="assets/icons/figma.svg" alt="">Figma</span></div>
+      <div class="links"><a class="visit" href="https://zettatech.in" target="_blank" rel="noopener">Visit zettatech.in ↗</a></div>
+    </div>
+    <div class="pvis">
+      <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>zettatech.in</span></div>
+        <video src="assets/video/zettatech-scroll.mp4" poster="assets/sites/zettatech-hero.webp" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="float-shot"><video src="assets/video/zetta-demo.mp4" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="phone"><div class="screen"><img src="assets/sites/zettatech-mobile.webp" alt="zettatech.in on mobile"></div></div>
+    </div>
+  </article>
+
+  <article class="prod flip">
+    <div class="pvis">
+      <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>bullionwale.com</span></div>
+        <video src="assets/video/bullionwale-scroll.mp4" poster="assets/sites/bullionwale-hero.webp" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="float-shot"><img src="assets/sites/demo-bullionwale-hero.webp" alt="Bullionwale rate desk"></div>
+      <div class="phone"><div class="screen"><img src="assets/sites/bullionwale-mobile.webp" alt="bullionwale.com on mobile"></div></div>
+    </div>
+    <div class="pspec">
+      <h3>Bullionwale</h3>
+      <p class="tag">A bullion desk for jewellers and traders: live MCX-linked gold and silver rates, order booking in seconds, reports and physical delivery, on web and phone. The rate desk streams prices over WebSockets.</p>
+      <div class="roles"><span class="on">UI/UX design</span><span class="on">Frontend</span><span class="on">Backend</span><span class="on">DevOps</span><span class="on">Testing</span></div>
+      <div class="stackrow"><span><img src="assets/icons/nextdotjs.svg" alt="">Next.js</span><span><img src="assets/icons/react.svg" alt="">React</span><span><img src="assets/icons/python.svg" alt="">Python</span><span><img src="assets/icons/docker.svg" alt="">Docker</span><span><img src="assets/icons/kubernetes.svg" alt="">Kubernetes</span><span><img src="assets/icons/githubactions.svg" alt="">GitHub Actions</span><span><img src="assets/icons/cloudflare.svg" alt="">Cloudflare</span></div>
+      <div class="links"><a class="visit" href="https://bullionwale.com" target="_blank" rel="noopener">Visit bullionwale.com ↗</a><a class="visit ghost" href="https://demo.bullionwale.com" target="_blank" rel="noopener">Rate desk demo ↗</a></div>
+    </div>
+  </article>
+
+  <article class="prod">
+    <div class="pspec">
+      <h3>Coins &amp; Bars</h3>
+      <p class="tag">An e-commerce store for gold and silver coins and gifts: live pricing, occasion search, wishlist, cart and gifting notes, with a premium look built for jewellery.</p>
+      <div class="roles"><span class="on">UI/UX design</span><span class="on">Frontend</span><span class="on">Backend</span><span class="on">DevOps</span><span class="on">Testing</span></div>
+      <div class="stackrow"><span><img src="assets/icons/nextdotjs.svg" alt="">Next.js</span><span><img src="assets/icons/react.svg" alt="">React</span><span><img src="assets/icons/nodedotjs.svg" alt="">Node.js</span><span><img src="assets/icons/postgresql.svg" alt="">PostgreSQL</span><span><img src="assets/icons/vitest.svg" alt="">Vitest</span><span><img src="assets/icons/cloudflare.svg" alt="">Cloudflare</span></div>
+      <div class="links"><a class="visit" href="https://coinsandbars.in" target="_blank" rel="noopener">Visit coinsandbars.in ↗</a></div>
+    </div>
+    <div class="pvis">
+      <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>coinsandbars.in</span></div>
+        <video src="assets/video/coinsandbars-scroll.mp4" poster="assets/sites/coinsandbars-hero.webp" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="float-shot"><img src="assets/sites/bullionwale-rates.webp" alt="Live rates widget" style="display:none"><img src="assets/sites/coinsandbars-hero.webp" alt="Coins & Bars home"></div>
+      <div class="phone"><div class="screen"><img src="assets/sites/coinsandbars-mobile.webp" alt="coinsandbars.in on mobile"></div></div>
+    </div>
+  </article>
+</section>
+
+<!-- ===== ENGINEERING ===== -->
+<section class="board eng" id="engineering">
+  <div class="live-head"><div><h2 class="h2">How I build &amp; ship</h2><div class="script">microservices, containers, pipelines</div></div><span class="kicker">Architecture pattern used across my products</span></div>
+  <div class="eng-grid">
+    <div class="diagram">
+      <h4>Microservices architecture</h4>
+      <div class="tier"><span class="node"><img src="assets/icons/nextdotjs.svg" alt="">Next.js web</span><span class="node">Mobile app</span><span class="node">Admin</span></div>
+      <div class="flow"></div>
+      <div class="tier"><span class="node">API gateway · REST + WebSockets</span></div>
+      <div class="flow"></div>
+      <div class="cluster"><span>kubernetes cluster</span>
+        <div class="tier"><span class="node svc">auth-svc</span><span class="node svc">rates-svc</span><span class="node svc">orders-svc</span><span class="node svc">notify-svc</span></div>
+        <div class="tier"><span class="node"><img src="assets/icons/docker.svg" alt="">each service = 1 container</span></div>
+      </div>
+      <div class="flow"></div>
+      <div class="tier"><span class="node"><img src="assets/icons/postgresql.svg" alt="">PostgreSQL</span><span class="node"><img src="assets/icons/mysql.svg" alt="">MySQL</span><span class="node">Cache / queue</span></div>
+    </div>
+    <div class="diagram">
+      <h4>CI/CD pipeline</h4>
+      <div class="pipeline">
+        <div class="stage-s"><img src="assets/icons/git.svg" alt="">Push / PR<small>feature branch</small></div>
+        <div class="stage-s"><img src="assets/icons/githubactions.svg" alt="">Actions<small>lint + build</small></div>
+        <div class="stage-s"><img src="assets/icons/vitest.svg" alt="">Tests<small>unit · e2e</small></div>
+        <div class="stage-s"><img src="assets/icons/docker.svg" alt="">Image<small>docker build</small></div>
+        <div class="stage-s"><img src="assets/icons/kubernetes.svg" alt="">Deploy<small>rolling update</small></div>
+      </div>
+      <div class="checks">
+        <div><span>✓ lint &amp; type checks</span><b>passed</b></div>
+        <div><span>✓ unit + integration tests</span><b>passed</b></div>
+        <div><span>✓ end-to-end smoke test</span><b>passed</b></div>
+        <div><span>✓ container image pushed to registry</span><b>done</b></div>
+        <div><span>✓ k8s rollout status</span><b>healthy</b></div>
+      </div>
+      <div class="kicker">Example run</div>
+    </div>
+  </div>
+  <div class="practice">
+    <div class="box"><h4><img src="assets/icons/docker.svg" alt="">Containers</h4><p>Every service ships as a Docker image, so it runs the same on a laptop and in production.</p></div>
+    <div class="box"><h4><img src="assets/icons/kubernetes.svg" alt="">Kubernetes</h4><p>Deployments, services and rolling updates, with health checks before traffic moves.</p></div>
+    <div class="box"><h4><img src="assets/icons/githubactions.svg" alt="">CI/CD</h4><p>GitHub Actions runs lint, tests and image builds on every pull request and deploys on merge.</p></div>
+    <div class="box"><h4><img src="assets/icons/jest.svg" alt="">Testing</h4><p>Unit and integration tests (Jest, Vitest, Pytest) plus end-to-end checks of key user flows.</p></div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section class="board skills" id="skills">
+  <div>
+    <h2 class="h2">Skills &amp;<br>Certificates</h2>
+    <ul class="certs">
+      <li><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="#D9481F" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div>JPMorgan Chase &amp; Co. Job Simulation<small>by Forage</small></div></li>
+      <li><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="#D9481F" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div>OWASP Top 10<small>by TryHackMe</small></div></li>
+      <li><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="#D9481F" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div>Joy of Computing using Python<small>by NPTEL</small></div></li>
+    </ul>
+    <div class="groups">
+      <div><b>Languages</b><span>Python, Java, C, JavaScript, SQL</span></div>
+      <div><b>Frontend</b><span>React.js, Next.js, HTML, CSS, responsive UI</span></div>
+      <div><b>UI design</b><span>Figma, UI/UX, design systems, motion</span></div>
+      <div><b>Backend</b><span>Node.js, Flask, REST APIs, microservices, WebSockets</span></div>
+      <div><b>DevOps</b><span>Docker, Kubernetes, CI/CD (GitHub Actions), AWS, Azure</span></div>
+      <div><b>Testing</b><span>Jest, Vitest, Pytest, end-to-end testing</span></div>
+      <div><b>AI / ML</b><span>PyTorch, TensorFlow, Keras, SpeechBrain, NLP</span></div>
+      <div><b>AI Eng.</b><span>Claude Opus 5.5, Claude Code, prompt engineering</span></div>
+      <div><b>Core CS</b><span>DSA, OOP, DBMS, OS, Computer Networks</span></div>
+    </div>
+  </div>
+  <div class="logos" aria-label="Tools">
+    <div class="logo hot"><img src="assets/icons/claude.svg" alt="">Claude<small>Opus 5.5</small></div>
+    <div class="logo hot"><img src="assets/icons/anthropic.svg" alt="">Claude Code<small>agentic dev</small></div>
+    <div class="logo"><img src="assets/icons/python.svg" alt="">Python<small>ML · APIs</small></div>
+    <div class="logo"><img src="assets/icons/openjdk.svg" alt="">Java<small>OOP · DSA</small></div>
+    <div class="logo"><img src="assets/icons/react.svg" alt="">React<small>frontend</small></div>
+    <div class="logo"><img src="assets/icons/nextdotjs.svg" alt="">Next.js<small>full-stack</small></div>
+    <div class="logo"><img src="assets/icons/figma.svg" alt="">Figma<small>UI design</small></div>
+    <div class="logo"><img src="assets/icons/docker.svg" alt="">Docker<small>containers</small></div>
+    <div class="logo"><img src="assets/icons/kubernetes.svg" alt="">Kubernetes<small>orchestration</small></div>
+    <div class="logo"><img src="assets/icons/githubactions.svg" alt="">GitHub Actions<small>CI/CD</small></div>
+    <div class="logo"><img src="assets/icons/jest.svg" alt="">Jest<small>testing</small></div>
+    <div class="logo"><img src="assets/icons/vitest.svg" alt="">Vitest<small>testing</small></div>
+    <div class="logo"><img src="assets/icons/pytest.svg" alt="">Pytest<small>testing</small></div>
+    <div class="logo"><img src="assets/icons/postgresql.svg" alt="">PostgreSQL<small>SQL</small></div>
+    <div class="logo"><img src="assets/icons/vercel.svg" alt="">Vercel<small>hosting</small></div>
+    <div class="logo"><img src="assets/icons/nodedotjs.svg" alt="">Node.js<small>backend</small></div>
+    <div class="logo"><img src="assets/icons/javascript.svg" alt="">JavaScript<small>web</small></div>
+    <div class="logo"><img src="assets/icons/mysql.svg" alt="">MySQL<small>SQL</small></div>
+    <div class="logo"><img src="assets/icons/amazonwebservices.svg" alt="">AWS<small>deploy</small></div>
+    <div class="logo"><img src="assets/icons/microsoftazure.svg" alt="">Azure<small>GenAI</small></div>
+    <div class="logo"><img src="assets/icons/pytorch.svg" alt="">PyTorch<small>speech</small></div>
+    <div class="logo"><img src="assets/icons/tensorflow.svg" alt="">TensorFlow<small>CNN</small></div>
+    <div class="logo"><img src="assets/icons/openai.svg" alt="">OpenAI API<small>NLP</small></div>
+    <div class="logo"><img src="assets/icons/github.svg" alt="">GitHub<small>git</small></div>
+    <div class="logo"><img src="assets/icons/androidstudio.svg" alt="">Android Studio<small>mobile</small></div>
+    <div class="logo"><img src="assets/icons/espressif.svg" alt="">ESP32<small>IoT</small></div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS INDEX ===== -->
+<section class="board idx" id="projects">
+  <div class="idx-head">
+    <h2 class="h2">Projects</h2>
+    <span class="kicker">Live at Zetta Tech · AI &amp; ML · IoT</span>
+  </div>
+  <div class="hint"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="currentColor"/></svg>click on a folder</div>
+  <div class="folders">
+    <a class="folder" href="#agentapp"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/sites/zettatech-hero.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Agent app<br>&amp; support</a>
+    <a class="folder" href="#skinverse"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/img/skin-bottles.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Skinverse</a>
+    <a class="folder" href="#voiceprint"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/img/voice-mic.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Voiceprint<br>auth</a>
+    <a class="folder" href="#compost"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/img/iot-sprout.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Smart<br>compost</a>
+    <a class="folder" href="#aipipeline"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph gt g3"></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>AI video<br>pipeline</a>
+  </div>
+</section>
+
+<!-- ===== PROJECT 1 · AGENT APP ===== -->
+<section class="board proj" id="agentapp">
+  <div class="proj-top">
+    <div class="spec">
+      <div class="titlerow"><div class="seal">ZT<small>ZETTA TECH</small></div><h3>Real-Estate<br>Agent App</h3></div>
+      <div class="box"><h4>Details:</h4><dl>
+        <dt>Company:</dt><dd>Zetta Tech (current internship)</dd>
+        <dt>Industry:</dt><dd>Real estate · field sales</dd>
+        <dt>Users:</dt><dd>Many real-estate agents, every day</dd>
+        <dt>Product:</dt><dd>Zetta CRM (app.zettatech.in)</dd>
+        <dt>Role:</dt><dd>Production support &amp; app operations</dd>
+      </dl></div>
+      <div class="box"><h4>Goal:</h4><p>Keep a live application that agents depend on for site visits, leads and bookings working without interruptions.</p></div>
+      <div class="box"><h4>Approach:</h4><ul>
+        <li>Act as first-line support: triage, reproduce and resolve client issues</li>
+        <li>Escalate real bugs to engineering with clear repro steps</li>
+        <li>Verify every fix on the agent's side and close the loop</li>
+      </ul></div>
+    </div>
+    <div class="vis">
+      <div class="phone"><div class="screen"><div class="ui">
+        <div class="ui-hero ph gt g1" style="border-radius:0"><b>Today's site visits</b></div>
+        <div class="ui-body">
+          <div class="card"><span class="th" style="background:#ffd9c7"></span><div><b>Plot visit · Phase 2</b>4:30 PM · agent on route<br><span class="st a">SCHEDULED</span></div></div>
+          <div class="card"><span class="th" style="background:#dfe6ff"></span><div><b>Lead follow-up</b>Call after visit<br><span class="st c">IN PROGRESS</span></div></div>
+          <div class="card"><span class="th" style="background:#d9f0e2"></span><div><b>Booking request</b>Documents shared<br><span class="st b">DONE</span></div></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i></i><i></i></div>
+      </div></div></div>
+      <div style="display:grid;gap:12px;align-content:center;min-width:0">
+        <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>app.zettatech.in · live demo</span></div><video src="assets/video/zetta-demo.mp4" autoplay muted loop playsinline preload="metadata" style="aspect-ratio:700/450"></video></div>
+        <div class="kicker" style="text-align:center">The CRM the agents use: lead → AI call → qualified → WhatsApp → visit → scorecard</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3>Help desk &amp; support<em>(live clients)</em></h3>
+    <div class="subcol">
+      <div class="box"><h4>Objective:</h4><p>Every client issue gets an owner, a reproduction and a confirmed fix, so agents can keep working.</p></div>
+      <div class="box"><h4>Details:</h4><p>Issues come in from clients and agents in the field. I sort what's user error, what's data and what's a real bug, and hand bugs to engineering ready to fix.</p></div>
+    </div>
+    <div class="subcol mid">
+      <div class="kicker" style="text-align:center">Support board · example tickets</div>
+      <div class="kanban">
+        <div class="col"><h5>Reported</h5><div class="tk hot">Visit date not saving</div><div class="tk">New phone login</div></div>
+        <div class="col"><h5>Reproduced</h5><div class="tk hot">Upload stuck at 90%</div><div class="tk">Lead list slow</div></div>
+        <div class="col"><h5>With dev</h5><div class="tk dev">Visit date fix + repro steps</div></div>
+        <div class="col"><h5>Resolved</h5><div class="tk ok">Agent access reset</div><div class="tk ok">Booking PDF missing</div></div>
+      </div>
+    </div>
+    <div class="subcol">
+      <div class="box"><h4>My role:</h4><ul>
+        <li>Talk to clients and agents directly</li>
+        <li>Reproduce and document issues</li>
+        <li>Coordinate fixes with the dev team</li>
+        <li>Confirm the fix and follow up</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 2 · SKINVERSE ===== -->
+<section class="board proj" id="skinverse">
+  <div class="proj-top flip">
+    <div class="vis">
+      <div class="phone"><div class="screen"><div class="ui">
+        <div class="scanface">
+          <svg viewBox="0 0 100 120" fill="none" stroke="#7a4a35" stroke-width="2"><ellipse cx="50" cy="58" rx="32" ry="42"/><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"/><g stroke="#D9481F" stroke-dasharray="3 3"><rect x="24" y="64" width="16" height="14" rx="3"/><rect x="62" y="40" width="14" height="12" rx="3"/></g></svg>
+          <span class="scanline"></span>
+        </div>
+        <div class="ui-body">
+          <div class="card"><span class="th" style="background:#f3d9c9"></span><div><b>Skin type: Combination</b><div class="meter"><i style="width:82%"></i></div></div></div>
+          <div class="card"><span class="th" style="background:#f6c8b8"></span><div><b>Acne severity: Mild</b><div class="meter"><i style="width:34%;background:var(--accent)"></i></div></div></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i></i><i></i></div>
+      </div></div></div>
+      <div class="collage">
+        <div class="ph s3"><img src="assets/img/skin-bottles.webp" alt="Skincare bottles"></div>
+        <div class="ph s2 c2"><img src="assets/img/skin-texture.webp" alt="Cream texture"></div>
+        <div class="ph s3"><img src="assets/img/skin-routine.webp" alt="Skincare routine"></div>
+        <div class="ph s3"><img src="assets/img/skin-bottles2.webp" alt="Skincare products"></div>
+        <div class="ph s2 c2"><img src="assets/img/web-code.webp" alt="Code"></div>
+      </div>
+    </div>
+    <div class="spec">
+      <div class="titlerow"><div class="seal">SV<small>AI · VISION</small></div><h3>Skinverse</h3></div>
+      <a class="visit ghost" href="https://github.com/Swathilekha/skinverse" target="_blank" rel="noopener">View code ↗</a>
+      <div class="box"><h4>Details:</h4><dl>
+        <dt>Type:</dt><dd>AI skincare analysis web app</dd>
+        <dt>Data:</dt><dd>1000+ facial image samples</dd>
+        <dt>Models:</dt><dd>MobileNetV2 · custom CNN</dd>
+      </dl></div>
+      <div class="box"><h4>Stack:</h4><div class="plat"><img src="assets/icons/python.svg" alt="Python"><img src="assets/icons/tensorflow.svg" alt="TensorFlow"><img src="assets/icons/keras.svg" alt="Keras"><img src="assets/icons/html5.svg" alt="HTML"><span>Python · TensorFlow · Keras · Bootstrap</span></div></div>
+      <div class="box"><h4>Goal:</h4><p>Tell a user their skin type and acne severity from a single face photo, in the browser.</p></div>
+      <div class="box"><h4>Approach:</h4><ul>
+        <li>Transfer learning with MobileNetV2 plus CNN classifiers</li>
+        <li>Preprocessing and augmentation for better model performance</li>
+        <li>Lightweight web front end for upload and results</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3>Model pipeline<em>(from photo to result)</em></h3>
+    <div class="subcol">
+      <div class="box"><h4>Objective:</h4><p>A fast model that runs on modest hardware but still separates multiple skin conditions and acne severity levels.</p></div>
+      <div class="box"><h4>Pipeline:</h4><div class="pipe"><span>photo</span><i></i><span>preprocess</span><i></i><span>augment</span><i></i><span>MobileNetV2</span><i></i><span>CNN</span><i></i><span>result</span></div></div>
+    </div>
+    <div class="subcol mid">
+      <div class="tote" role="img" aria-label="Skinverse tote bag mockup">
+        <div class="items">
+          <div class="ph"><img src="assets/img/skin-bottles2.webp" alt=""></div>
+          <div class="ph"><img src="assets/img/skin-bottles.webp" alt=""></div>
+          <div class="ph"><img src="assets/img/skin-routine.webp" alt=""></div>
+        </div>
+        <span class="handle l"></span><span class="handle r"></span>
+        <div class="bag"><div><span>SKINVERSE</span><small>know your skin</small></div></div>
+      </div>
+    </div>
+    <div class="subcol">
+      <div class="box"><h4>My role:</h4><ul>
+        <li>Prepared the image dataset</li>
+        <li>Trained the classifiers</li>
+        <li>Built the web interface</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="perf">
+    <h3>Performance<em>stats</em></h3>
+    <div class="perf-shots">
+      <div class="post"><div class="lbl">Input</div><div class="ph"><img src="assets/img/skin-texture.webp" alt=""><b>Face photo</b></div></div>
+      <div class="post"><div class="lbl">Augment</div><div class="ph"><img src="assets/img/skin-routine.webp" alt=""><b>Flip · crop · light</b></div></div>
+      <div class="post"><div class="lbl">Classify</div><div class="ph"><img src="assets/img/web-code.webp" alt=""><b>MobileNetV2 + CNN</b></div></div>
+      <div class="post"><div class="lbl">Output</div><div class="ph"><img src="assets/img/skin-bottles.webp" alt=""><b>Type + severity</b></div></div>
+    </div>
+    <div class="nums">
+      <div><b>1000+</b><span>images</span></div>
+      <div><b>2</b><span>tasks</span></div>
+      <div><b>CNN</b><span>models</span></div>
+      <div><b>Web</b><span>app</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 3 · VOICEPRINT ===== -->
+<section class="board proj" id="voiceprint">
+  <div class="proj-top">
+    <div class="spec">
+      <div class="titlerow"><div class="seal">VP<small>SECURITY</small></div><h3>Voiceprint<br>Auth</h3></div>
+      <a class="visit ghost" href="https://github.com/Swathilekha/Voice_print_authentication" target="_blank" rel="noopener">View code ↗</a>
+      <div class="box"><h4>Details:</h4><dl>
+        <dt>Type:</dt><dd>Behavioural voice authentication</dd>
+        <dt>Models:</dt><dd>ECAPA-TDNN · x-vectors</dd>
+        <dt>Scoring:</dt><dd>Cosine similarity · PLDA</dd>
+      </dl></div>
+      <div class="box"><h4>Stack:</h4><div class="plat"><img src="assets/icons/pytorch.svg" alt="PyTorch"><img src="assets/icons/python.svg" alt="Python"><img src="assets/icons/flask.svg" alt="Flask"><span>PyTorch · SpeechBrain · Flask</span></div></div>
+      <div class="box"><h4>Goal:</h4><p>Log someone in by how they speak, and make a replayed recording useless.</p></div>
+      <div class="box"><h4>Approach:</h4><ul>
+        <li>Speaker embeddings from ECAPA-TDNN on MFCC features</li>
+        <li>Cosine + PLDA verification against the enrolled voiceprint</li>
+        <li>A cognitive challenge–response step on top</li>
+      </ul></div>
+    </div>
+    <div class="vis" style="grid-template-columns:minmax(0,1fr);align-content:center;gap:22px">
+      <div class="laptop">
+        <span class="chipf" style="left:-2%;top:8%">MFCC</span>
+        <span class="chipf" style="right:-2%;top:2%;animation-delay:-2s">x-vector</span>
+        <span class="chipf" style="right:4%;bottom:18%;animation-delay:-4s">PLDA ✓</span>
+        <div class="lid"><div class="lscreen">
+          <div style="position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:5% 6%;gap:6%">
+            <div style="display:flex;justify-content:space-between;align-items:center;font:700 clamp(9px,1.2vw,13px)/1 var(--f-body)"><span>Voice login</span><span class="st b">VERIFIED</span></div>
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:clamp(8px,1vw,11px)">
+              <div class="box" style="padding:7px 8px;gap:2px;font-size:inherit"><b>Challenge</b>answered</div>
+              <div class="box" style="padding:7px 8px;gap:2px;font-size:inherit"><b>Similarity</b>above threshold</div>
+              <div class="box" style="padding:7px 8px;gap:2px;font-size:inherit"><b>Replay check</b>passed</div>
+            </div>
+          </div>
+        </div></div>
+        <div class="lbase"></div>
+      </div>
+      <div class="collage" style="grid-auto-rows:66px">
+        <div class="ph s2"><img src="assets/img/voice-mic.webp" alt="Microphone"></div>
+        <div class="ph s2"><img src="assets/img/voice-headphones.webp" alt="Headphones"></div>
+        <div class="ph s2"><img src="assets/img/voice-phone.webp" alt="Phone security"></div>
+      </div>
+    </div>
+  </div>
+  <div class="perf">
+    <div class="pipe" style="justify-content:center"><span>audio</span><i></i><span>MFCC</span><i></i><span>ECAPA-TDNN</span><i></i><span>x-vector</span><i></i><span>cosine + PLDA</span><i></i><span>challenge</span><i></i><span>✓ access</span></div>
+    <div class="nums">
+      <div><b>94.6%</b><span>accuracy</span></div>
+      <div><b>3.8%</b><span>EER</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 4 · COMPOST ===== -->
+<section class="board proj" id="compost">
+  <div class="proj-top flip">
+    <div class="vis split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="collage">
+        <div class="ph s3 c2"><img src="assets/img/iot-board.webp" alt="ESP32 board"></div>
+        <div class="ph s2"><img src="assets/img/iot-sprout.webp" alt="Seedlings"></div>
+        <div class="ph s3"><img src="assets/img/iot-compost.webp" alt="Compost"></div>
+        <div class="ph s2 c2"><img src="assets/img/iot-garden.webp" alt="Garden"></div>
+      </div>
+      <div style="display:grid;gap:10px;align-content:center">
+        <div class="kicker" style="text-align:center">Live dashboard · example readings</div>
+        <div class="gauges">
+          <div class="gauge"><span>Temp</span><b>54°C</b><div class="meter"><i style="width:68%"></i></div></div>
+          <div class="gauge"><span>Moisture</span><b>58%</b><div class="meter"><i style="width:58%"></i></div></div>
+          <div class="gauge"><span>Gas</span><b>OK</b><div class="meter"><i style="width:22%"></i></div></div>
+          <div class="gauge"><span>Aeration</span><b>AUTO</b><div class="meter"><i style="width:100%"></i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="spec">
+      <div class="titlerow"><div class="seal">IoT<small>EMBEDDED</small></div><h3>Smart<br>Compost</h3></div>
+      <div class="box"><h4>Details:</h4><dl>
+        <dt>Hardware:</dt><dd>ESP32 + 4+ environmental sensors</dd>
+        <dt>Control:</dt><dd>Automatic aeration &amp; moisture</dd>
+        <dt>Monitoring:</dt><dd>Real-time</dd>
+      </dl></div>
+      <div class="box"><h4>Stack:</h4><div class="plat"><img src="assets/icons/espressif.svg" alt="ESP32"><img src="assets/icons/arduino.svg" alt="Arduino"><img src="assets/icons/nodered.svg" alt="Node-RED"><span>ESP32 · sensors · Node-RED</span></div></div>
+      <div class="box"><h4>Goal:</h4><p>Compost that looks after itself: the bin measures its own conditions and corrects them.</p></div>
+      <div class="nums" style="justify-content:start"><div style="text-align:left"><b>−40%</b><span>manual work</span></div><div style="text-align:left"><b>4+</b><span>sensors</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECT 5 · AI VIDEO PIPELINE ===== -->
+<section class="board proj" id="aipipeline">
+  <div class="proj-top">
+    <div class="spec">
+      <div class="titlerow"><div class="seal">AI<small>ZETTA TECH</small></div><h3>AI Video<br>Pipeline</h3></div>
+      <div class="box"><h4>Details:</h4><dl>
+        <dt>Company:</dt><dd>Zetta Tech, for client brands</dd>
+        <dt>Engine:</dt><dd>Claude Opus 5.5</dd>
+        <dt>Output:</dt><dd>YouTube and Instagram videos</dd>
+      </dl></div>
+      <div class="box"><h4>Platforms:</h4><div class="plat"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6z"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".4" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.3" fill="#fff"/></svg><span>YouTube · Instagram</span></div></div>
+      <div class="box"><h4>Goal:</h4><p>Turn a client brief into finished, platform-ready videos quickly, with an LLM in every step.</p></div>
+      <div class="box"><h4>Approach:</h4><ul>
+        <li>Prompted Claude Opus 5.5 for scripts, hooks and captions</li>
+        <li>Iterated cuts from client feedback in short loops</li>
+        <li>Platform-native versions for each channel</li>
+      </ul></div>
+    </div>
+    <div class="vis">
+      <div class="phone"><div class="screen"><div class="ui">
+        <div style="padding:26px 8px 6px;display:flex;align-items:center;gap:6px"><span style="width:24px;height:24px;border-radius:50%;background:conic-gradient(#feda75,#d62976,#4f5bd5,#feda75);display:grid;place-items:center"><span style="width:18px;height:18px;border-radius:50%;background:#fff"></span></span><b style="font-size:10px">client.brand</b></div>
+        <div style="display:flex;justify-content:space-around;padding:2px 6px 6px;text-align:center;font-size:8px"><span><b style="display:block;font-size:10px">1M+</b>views</span><span><b style="display:block;font-size:10px">Viral</b>reels</span><span><b style="display:block;font-size:10px">2</b>platforms</span></div>
+        <div class="reelgrid">
+          <div class="ph gt g1" data-v="1M+"></div>
+          <div class="ph gt g4" data-v="viral"></div>
+          <div class="ph gt g3" data-v="trending"></div>
+          <div class="ph gt g2" data-v="shared"></div>
+          <div class="ph gt g6" data-v="new"></div>
+          <div class="ph gt g5" data-v="reel"></div>
+        </div>
+      </div></div></div>
+      <div class="steps" aria-label="Pipeline steps">
+        <div class="step"><i>01</i><div><b>Client brief</b><br><small>goal, audience, platform</small></div><small>input</small></div>
+        <div class="step"><i>02</i><div><b>Hooks &amp; script</b><br><small>Claude Opus 5.5</small></div><small>LLM</small></div>
+        <div class="step"><i>03</i><div><b>Shot list &amp; captions</b><br><small>structured prompts</small></div><small>LLM</small></div>
+        <div class="step"><i>04</i><div><b>Edit &amp; revise</b><br><small>client feedback loops</small></div><small>human</small></div>
+        <div class="step"><i>05</i><div><b>Publish</b><br><small>YouTube · Instagram</small></div><small>1M+ views</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub">
+    <h3>Prompt playbook<em>(brief → viral cut)</em></h3>
+    <div class="subcol">
+      <div class="box"><h4>Framework:</h4><ul>
+        <li><b>Hook</b> in the first second</li>
+        <li><b>Script</b> drafted and tightened with Opus 5.5</li>
+        <li><b>Captions</b> for sound-off viewers</li>
+        <li><b>Cut-downs</b> per platform</li>
+      </ul></div>
+    </div>
+    <div class="subcol mid">
+      <div class="laptop">
+        <span class="chipf" style="left:-3%;top:10%">hook.prompt</span>
+        <span class="chipf" style="right:-3%;top:4%;animation-delay:-2.2s">script v3 ✓</span>
+        <span class="chipf" style="left:6%;bottom:14%;animation-delay:-4.1s">captions.srt</span>
+        <div class="lid"><div class="lscreen">
+          
+          <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:6%">
+            <div><div style="font:400 clamp(18px,3vw,36px)/.95 var(--f-display);letter-spacing:-.02em">PROMPT<br>PLAYBOOK</div><div class="kicker" style="margin-top:8px">Claude Opus 5.5 · video workflow</div></div>
+          </div>
+        </div></div>
+        <div class="lbase"></div>
+      </div>
+    </div>
+    <div class="subcol">
+      <div class="box"><h4>My role:</h4><ul>
+        <li>Wrote and refined the prompts</li>
+        <li>Produced creatives for clients</li>
+        <li>Handled client revisions</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="perf">
+    <h3>Performance<em>stats</em></h3>
+    <div class="perf-shots">
+      <div class="post"><div class="lbl">Hook reel</div><div class="ph gt g1"><b>Stop the scroll</b></div></div>
+      <div class="post"><div class="lbl">Explainer</div><div class="ph gt g3"><b>One idea, 30 s</b></div></div>
+      <div class="post"><div class="lbl">Story</div><div class="ph gt g4"><b>Brand story</b></div></div>
+      <div class="post"><div class="lbl">Launch</div><div class="ph gt g2"><b>Launch cut</b></div></div>
+    </div>
+    <div class="nums">
+      <div><b>1M+</b><span>views</span></div>
+      <div><b>2</b><span>platforms</span></div>
+      <div><b>Viral</b><span>reach</span></div>
+      <div><b>5.5</b><span>Opus</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GITHUB ===== -->
+<section class="board" id="code" style="display:grid;gap:20px">
+  <div class="live-head"><h2 class="h2">More on GitHub</h2><a class="visit ghost" href="https://github.com/Swathilekha" target="_blank" rel="noopener">github.com/Swathilekha ↗</a></div>
+  <div class="repos">
+    <a class="repo" href="https://github.com/Swathilekha/skinverse" target="_blank" rel="noopener"><b><img src="assets/icons/github.svg" alt="">skinverse</b><p>AI-powered skincare analysis: skin type and acne severity from facial images with MobileNetV2 and CNN models.</p><span class="lang"><i style="background:#e34c26"></i>HTML</span></a>
+    <a class="repo" href="https://github.com/Swathilekha/Voice_print_authentication" target="_blank" rel="noopener"><b><img src="assets/icons/github.svg" alt="">Voice_print_authentication</b><p>Behavioural voiceprint authentication with ECAPA-TDNN and x-vectors: 94.6% accuracy, 3.8% EER.</p><span class="lang"><i style="background:#DA5B0B"></i>Jupyter Notebook</span></a>
+    <a class="repo" href="https://github.com/Swathilekha/lms_ezlearn_full_stack" target="_blank" rel="noopener"><b><img src="assets/icons/github.svg" alt="">lms_ezlearn_full_stack</b><p>EzLearn: full-stack corporate LMS with role-based users, SCORM courses, onboarding and progress tracking.</p><span class="lang"><i style="background:#e34c26"></i>HTML</span></a>
+    <a class="repo" href="https://github.com/Swathilekha/ticket-management-system" target="_blank" rel="noopener"><b><img src="assets/icons/github.svg" alt="">ticket-management-system</b><p>Full-stack ticketing: create and track tickets; admins assign priorities and manage resolutions on a dashboard.</p><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></a>
+    <a class="repo" href="https://github.com/Swathilekha/adaptive_phishing_detection" target="_blank" rel="noopener"><b><img src="assets/icons/github.svg" alt="">adaptive_phishing_detection</b><p>ML system that detects phishing websites through URL analysis, feature extraction and real-time prediction.</p><span class="lang"><i style="background:#DA5B0B"></i>Jupyter Notebook</span></a>
+    <a class="repo" href="https://github.com/Swathilekha/Bookverse_frontend" target="_blank" rel="noopener"><b><img src="assets/icons/github.svg" alt="">Bookverse_frontend</b><p>React frontend for browsing books, with a responsive UI and interactive components.</p><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></a>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section class="board exp" id="experience">
+  <h2 class="h2">Experience</h2>
+  <div class="job now"><div class="when">2026 — PRESENT</div><div>
+    <h4>Software Engineering Intern: Full-Stack, UI/UX &amp; Product Support <em>· Zetta Tech</em></h4>
+    <p>Designed and developed zettatech.in, bullionwale.com, demo.bullionwale.com and coinsandbars.in end to end, from UI design to React/Next.js, APIs and microservices, Docker, Kubernetes and GitHub Actions CI/CD with automated tests. Production support for a real-estate CRM used daily by many agents. Generative-AI video workflows with Claude Opus 5.5 that reached millions of views.</p></div></div>
+  <div class="job"><div class="when">JUN 2025</div><div>
+    <h4>Full Stack Developer Intern <em>· Quadrobay Technologies</em></h4>
+    <p>5+ full-stack modules, multiple API integrations and 3+ admin-panel features.</p></div></div>
+  <div class="job"><div class="when">MAY 2025</div><div>
+    <h4>Software Development Intern <em>· Skandaguru Consultants (Ezlearn)</em></h4>
+    <p>SaaS LMS with 500+ training records; Node.js/MySQL responses 25% faster; deployed on AWS.</p></div></div>
+  <div class="job"><div class="when">MAY 2025</div><div>
+    <h4>AI &amp; Cloud Intern <em>· Inceptez Technologies</em></h4>
+    <p>Voice-based ticket analytics on Azure with the OpenAI API; 35% less manual effort across 10+ intent categories.</p></div></div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="board contact" id="contact">
+  <div class="socials">
+    <a href="https://github.com/Swathilekha" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/icons/github.svg" alt=""></a>
+    <a href="https://www.linkedin.com/in/swathilekha-v" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="15" height="15" fill="#fff"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3 0-3-1.85-3s-2.13 1.45-2.13 2.9V21H10z"/></svg></a>
+  </div>
+  <h2 class="git">Get in touch!</h2>
+  <div class="row">
+    <figure class="polaroid"><img src="assets/img/me-polaroid.webp" alt="Swathilekha V"><figcaption>Swathi</figcaption></figure>
+    <div class="lines">
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM4 7v.5l8 5 8-5V7l-8 5z"/></svg></span><code id="em">vkswathilekha@gmail.com</code><button class="copy" type="button" data-copy="em">Copy</button></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><code id="ph">+91 73052 78707</code><button class="copy" type="button" data-copy="ph">Copy</button></div>
+      <div><span class="pill">Chennai, India</span><a class="cvbtn" href="Swathilekha_V_Resume.pdf" target="_blank" rel="noopener">Résumé PDF ↓</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>© 2026 Swathilekha V</span><span>Product screens: live sites. Other photos: CC0, plus Relax Photos (CC BY 2.0) via Flickr</span></footer>
+
+
+<script>
+(function(){
+  var root=document.documentElement, tb=document.getElementById('theme');
+  try{var saved=localStorage.getItem('sv-theme'); if(saved) root.setAttribute('data-theme',saved);}catch(e){}
+  tb.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+    var nx=cur==='dark'?'light':'dark'; root.setAttribute('data-theme',nx);
+    try{localStorage.setItem('sv-theme',nx)}catch(e){}
+  });
+
+  // ID card: damped pendulum on the lanyard, draggable, with 3D tilt
+  var wrap=document.getElementById('idwrap'), rig=document.getElementById('idrig'), card=document.getElementById('idcard');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var th=0.38, w=0, drag=false, tiltX=0, tiltY=0, tx=0, ty=0, last=performance.now(), prevTh=0;
+  function pivot(){var r=wrap.getBoundingClientRect();return {x:r.left+r.width/2,y:r.top};}
+  function frame(t){
+    var dt=Math.min(.033,(t-last)/1000); last=t;
+    if(!drag){ w+=(-14*Math.sin(th)-1.6*w)*dt; th+=w*dt; }
+    tiltX+=(tx-tiltX)*.12; tiltY+=(ty-tiltY)*.12;
+    rig.style.transform='rotate('+(th*57.3).toFixed(2)+'deg)';
+    card.style.transform='rotateX('+tiltX.toFixed(2)+'deg) rotateY('+(tiltY - w*6).toFixed(2)+'deg)';
+    card.style.setProperty('--sx',(-60+th*120+tiltY*4)+'%');
+    requestAnimationFrame(frame);
+  }
+  function fit(){wrap.style.height=(card.offsetTop+card.offsetHeight+34)+'px';}
+  fit(); addEventListener('resize',fit); addEventListener('load',fit);
+  if(reduce){th=0} else requestAnimationFrame(frame);
+  card.addEventListener('pointerdown',function(e){drag=true;card.setPointerCapture(e.pointerId);prevTh=th;e.preventDefault();});
+  card.addEventListener('pointermove',function(e){
+    var r=card.getBoundingClientRect();
+    tx=((e.clientY-r.top)/r.height-.5)*-14; ty=((e.clientX-r.left)/r.width-.5)*18;
+    if(!drag) return;
+    var p=pivot(), a=Math.atan2(-(e.clientX-p.x),(e.clientY-p.y));
+    a=Math.max(-1.2,Math.min(1.2,a)); w=(a-th)*30; th=a;
+  });
+  function up(){drag=false;tx=0;ty=0;}
+  card.addEventListener('pointerup',up); card.addEventListener('pointercancel',up); card.addEventListener('pointerleave',function(){if(!drag){tx=0;ty=0}});
+  var w=document.getElementById('wave');
+  if(w){for(var i=0;i<56;i++){var b=document.createElement('i');
+    b.style.height=(14+Math.round(Math.abs(Math.sin(i*.5)*Math.cos(i*.19))*82))+'%';
+    b.style.animationDelay=(-(i%11)*.11)+'s'; w.appendChild(b);}}
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.dataset.copy), t=el.textContent.trim();
+      var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1600)};
+      var sel=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected'};
+      try{navigator.clipboard.writeText(t).then(done,sel)}catch(e){sel()}
+    });
+  });
+})();
+</script>
+
+</html>
