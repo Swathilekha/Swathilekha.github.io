@@ -330,6 +330,24 @@ nav.top a:hover{border-color:var(--ink)}
 .w-body h3{margin:0;font:400 clamp(20px,2vw,26px)/1 var(--f-display);text-transform:uppercase;letter-spacing:-.02em}
 .w-body p{margin:0;font-size:13px;line-height:1.5;color:var(--text2)}
 
+/* ---------- skills (compact) ---------- */
+.sk{display:grid;gap:18px}
+.sk-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:end}
+.sk-certs{grid-column:1/-1}
+.sk .h2{font-size:clamp(28px,3.6vw,46px)}
+.sk-certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sk-cert{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px;font:800 11.5px/1.25 var(--f-body);text-transform:uppercase}
+.sk-cert .badge{width:28px;height:28px}
+.sk-cert small{display:block;font:500 11px/1.3 var(--f-body);text-transform:none;color:var(--mute);margin-top:2px}
+.lpills{display:flex;flex-wrap:wrap;gap:8px}
+.lp{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;font:700 12.5px/1 var(--f-body);transition:transform .2s,border-color .2s}
+.lp:hover{transform:translateY(-2px);border-color:var(--accent)}
+.lp img{width:16px;height:16px;filter:var(--icon)}
+.lp small{font:500 10px/1 var(--f-mono);color:var(--mute)}
+.lp.hot{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}.lp.hot img{filter:var(--icon-inv)}.lp.hot small{color:var(--accent2)}
+.sk-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 24px;font-size:13px}
+.sk-groups div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;border-top:1px solid var(--line);padding-top:6px}
+.sk-groups b{font:700 10px/1.7 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 /* ---------- skills ---------- */
 .skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(22px,4vw,52px)}
 .skills .h2{font-size:clamp(32px,4.4vw,56px)}
@@ -353,12 +371,17 @@ nav.top a:hover{border-color:var(--ink)}
 /* ---------- projects index ---------- */
 .idx{display:grid;gap:22px;position:relative}
 .idx-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px}
-.folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.folders{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto;width:100%}
 .folder{text-decoration:none;display:grid;gap:10px;justify-items:center;text-align:center;font:800 11.5px/1.25 var(--f-body);letter-spacing:.04em;text-transform:uppercase}
 .fd{width:100%;aspect-ratio:1.3;position:relative;transition:transform .25s}
 .fd svg{width:100%;height:100%;position:relative}
 .fd .peek{position:absolute;left:14%;right:14%;top:12%;height:46%;border-radius:6px;overflow:hidden;transition:transform .3s;box-shadow:0 4px 10px -4px rgba(0,0,0,.3)}
 .fd .peek img{width:100%;height:100%;object-fit:cover}
+.pk{background:var(--surface);padding:6px 7px;display:grid;align-content:start;gap:2px;font:600 7.5px/1.3 var(--f-mono);color:var(--ink)}
+.pk.dark{background:#21142E;color:#E2D4EE}.pk b{color:var(--accent);font-weight:700}.pk.dark b{color:#5FD39A}
+.pk i{font-style:normal;white-space:nowrap;overflow:hidden}
+.cmx{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;height:44px;text-decoration:none}.cmx em{background:#6D3A8C;border-radius:2px}
+.wvx{display:flex;align-items:center;gap:2px;height:30px;text-decoration:none}.wvx em{flex:1;background:#C8A2D8;border-radius:2px}
 .fd .front{position:absolute;inset:0}
 .folder:hover .fd{transform:translateY(-6px)}
 .folder:hover .peek{transform:translateY(-16px) rotate(-3deg)}
@@ -418,6 +441,11 @@ nav.top a:hover{border-color:var(--ink)}
 .tote{position:relative;width:min(100%,330px);aspect-ratio:.86;margin:0 auto}
 .tote .items{position:absolute;left:12%;right:12%;top:2%;height:50%}
 .tote .items .ph{position:absolute;width:44%;aspect-ratio:.72;border-radius:10px;box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}
+.tc{background:#fff;color:#21142E;padding:9px 8px;display:grid;align-content:start;gap:3px;font:600 8.5px/1.35 var(--f-mono);border:1px solid #E3D2EE}
+.tc span{font:700 8px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#6E5D7E;margin-bottom:3px}
+.tc i{font-style:normal;white-space:nowrap;overflow:hidden}.tc b{color:#6D3A8C}.tc .ok{color:#2E9A6B}
+.tc.dark{background:#21142E;color:#E2D4EE;border-color:#21142E}.tc.dark b{color:#C8A2D8}.tc.dark span{color:#C8A2D8}.tc.dark .ok{color:#5FD39A}
+.tc .cmx{height:auto;aspect-ratio:1}
 .tote .items .ph:nth-child(1){left:0;top:16%;transform:rotate(-14deg)}
 .tote .items .ph:nth-child(2){left:28%;top:0;transform:rotate(3deg);z-index:2}
 .tote .items .ph:nth-child(3){right:0;top:12%;transform:rotate(15deg)}
@@ -511,6 +539,8 @@ footer{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-be
 
 /* ---------- responsive ---------- */
 @media (max-width:960px){
+  .sk-top{grid-template-columns:minmax(0,1fr)}
+  .sk-groups{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .ship{grid-template-columns:minmax(0,1fr)}
   .an{grid-template-columns:repeat(2,minmax(0,1fr))}
   .vpg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -526,10 +556,11 @@ footer{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-be
   .sub h3{order:-2}
   .perf{grid-template-columns:minmax(0,1fr)}
   .nums{grid-template-columns:repeat(4,auto);justify-content:start}.nums div{text-align:left}
-  .folders{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
   .hint{display:none}
 }
 @media (max-width:600px){
+  .folders{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
+  .sk-certs,.sk-groups{grid-template-columns:minmax(0,1fr)}
   .console{grid-template-columns:minmax(0,1fr)}
   .c-steps{grid-template-columns:repeat(4,minmax(0,1fr));border-right:none;border-bottom:1px solid var(--line);padding:8px}
   .c-steps h6{display:none}
@@ -628,56 +659,53 @@ footer{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-be
 </section>
 
 <!-- ===== SKILLS ===== -->
-<section class="board skills" id="skills">
-  <div>
-    <h2 class="h2">Skills &amp;<br>Certificates</h2>
-    <ul class="certs">
-      <li><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <div>JPMorgan Chase &amp; Co. Job Simulation<small>by Forage</small></div></li>
-      <li><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <div>OWASP Top 10<small>by TryHackMe</small></div></li>
-      <li><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg>
-        <div>Joy of Computing using Python<small>by NPTEL</small></div></li>
-    </ul>
-    <div class="groups">
-      <div><b>Languages</b><span>Python, Java, C, JavaScript, SQL</span></div>
-      <div><b>Frontend</b><span>React.js, Next.js, HTML, CSS, responsive UI</span></div>
-      <div><b>UI design</b><span>Figma, UI/UX, design systems, motion</span></div>
-      <div><b>Backend</b><span>Node.js, Flask, REST APIs, microservices, WebSockets</span></div>
-      <div><b>DevOps</b><span>Docker, Kubernetes, CI/CD (GitHub Actions), AWS, Azure</span></div>
-      <div><b>Testing</b><span>Jest, Vitest, Pytest, end-to-end testing</span></div>
-      <div><b>AI / ML</b><span>PyTorch, TensorFlow, Keras, SpeechBrain, NLP</span></div>
-      <div><b>AI Eng.</b><span>Claude Opus 5.5, Claude Code, prompt engineering</span></div>
-      <div><b>Core CS</b><span>DSA, OOP, DBMS, OS, Computer Networks</span></div>
+<section class="board sk" id="skills">
+  <div class="sk-top">
+    <h2 class="h2">Skills &amp; Certificates</h2>
+    <div class="sk-certs">
+      <div class="sk-cert"><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg><div>JPMorgan Chase &amp; Co. Job Simulation<small>by Forage</small></div></div>
+      <div class="sk-cert"><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg><div>OWASP Top 10<small>by TryHackMe</small></div></div>
+      <div class="sk-cert"><svg class="badge" viewBox="0 0 40 40"><circle cx="20" cy="17" r="12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 27l-3 10 6-3 4 5 2-9M27 27l3 10-6-3-4 5-2-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17l3.5 3.5 7-7" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/></svg><div>Joy of Computing using Python<small>by NPTEL</small></div></div>
     </div>
   </div>
-  <div class="logos" aria-label="Tools">
-    <div class="logo hot"><img src="assets/icons/claude.svg" alt="">Claude<small>Opus 5.5</small></div>
-    <div class="logo hot"><img src="assets/icons/anthropic.svg" alt="">Claude Code<small>agentic dev</small></div>
-    <div class="logo"><img src="assets/icons/python.svg" alt="">Python<small>ML · APIs</small></div>
-    <div class="logo"><img src="assets/icons/openjdk.svg" alt="">Java<small>OOP · DSA</small></div>
-    <div class="logo"><img src="assets/icons/react.svg" alt="">React<small>frontend</small></div>
-    <div class="logo"><img src="assets/icons/nextdotjs.svg" alt="">Next.js<small>full-stack</small></div>
-    <div class="logo"><img src="assets/icons/figma.svg" alt="">Figma<small>UI design</small></div>
-    <div class="logo"><img src="assets/icons/docker.svg" alt="">Docker<small>containers</small></div>
-    <div class="logo"><img src="assets/icons/kubernetes.svg" alt="">Kubernetes<small>orchestration</small></div>
-    <div class="logo"><img src="assets/icons/githubactions.svg" alt="">GitHub Actions<small>CI/CD</small></div>
-    <div class="logo"><img src="assets/icons/jest.svg" alt="">Jest<small>testing</small></div>
-    <div class="logo"><img src="assets/icons/vitest.svg" alt="">Vitest<small>testing</small></div>
-    <div class="logo"><img src="assets/icons/pytest.svg" alt="">Pytest<small>testing</small></div>
-    <div class="logo"><img src="assets/icons/postgresql.svg" alt="">PostgreSQL<small>SQL</small></div>
-    <div class="logo"><img src="assets/icons/vercel.svg" alt="">Vercel<small>hosting</small></div>
-    <div class="logo"><img src="assets/icons/nodedotjs.svg" alt="">Node.js<small>backend</small></div>
-    <div class="logo"><img src="assets/icons/javascript.svg" alt="">JavaScript<small>web</small></div>
-    <div class="logo"><img src="assets/icons/mysql.svg" alt="">MySQL<small>SQL</small></div>
-    <div class="logo"><img src="assets/icons/amazonwebservices.svg" alt="">AWS<small>deploy</small></div>
-    <div class="logo"><img src="assets/icons/microsoftazure.svg" alt="">Azure<small>GenAI</small></div>
-    <div class="logo"><img src="assets/icons/pytorch.svg" alt="">PyTorch<small>speech</small></div>
-    <div class="logo"><img src="assets/icons/tensorflow.svg" alt="">TensorFlow<small>CNN</small></div>
-    <div class="logo"><img src="assets/icons/openai.svg" alt="">OpenAI API<small>NLP</small></div>
-    <div class="logo"><img src="assets/icons/github.svg" alt="">GitHub<small>git</small></div>
-    <div class="logo"><img src="assets/icons/androidstudio.svg" alt="">Android Studio<small>mobile</small></div>
-    <div class="logo"><img src="assets/icons/espressif.svg" alt="">ESP32<small>IoT</small></div>
+  <div class="lpills">
+    <span class="lp hot"><img src="assets/icons/claude.svg" alt="">Claude<small>Opus 5.5</small></span>
+    <span class="lp hot"><img src="assets/icons/anthropic.svg" alt="">Claude Code<small>agentic dev</small></span>
+    <span class="lp"><img src="assets/icons/python.svg" alt="">Python<small>ML · APIs</small></span>
+    <span class="lp"><img src="assets/icons/openjdk.svg" alt="">Java<small>OOP · DSA</small></span>
+    <span class="lp"><img src="assets/icons/react.svg" alt="">React<small>frontend</small></span>
+    <span class="lp"><img src="assets/icons/nextdotjs.svg" alt="">Next.js<small>full-stack</small></span>
+    <span class="lp"><img src="assets/icons/figma.svg" alt="">Figma<small>UI design</small></span>
+    <span class="lp"><img src="assets/icons/docker.svg" alt="">Docker<small>containers</small></span>
+    <span class="lp"><img src="assets/icons/kubernetes.svg" alt="">Kubernetes<small>orchestration</small></span>
+    <span class="lp"><img src="assets/icons/githubactions.svg" alt="">GitHub Actions<small>CI/CD</small></span>
+    <span class="lp"><img src="assets/icons/jest.svg" alt="">Jest<small>testing</small></span>
+    <span class="lp"><img src="assets/icons/vitest.svg" alt="">Vitest<small>testing</small></span>
+    <span class="lp"><img src="assets/icons/pytest.svg" alt="">Pytest<small>testing</small></span>
+    <span class="lp"><img src="assets/icons/postgresql.svg" alt="">PostgreSQL<small>SQL</small></span>
+    <span class="lp"><img src="assets/icons/vercel.svg" alt="">Vercel<small>hosting</small></span>
+    <span class="lp"><img src="assets/icons/nodedotjs.svg" alt="">Node.js<small>backend</small></span>
+    <span class="lp"><img src="assets/icons/javascript.svg" alt="">JavaScript<small>web</small></span>
+    <span class="lp"><img src="assets/icons/mysql.svg" alt="">MySQL<small>SQL</small></span>
+    <span class="lp"><img src="assets/icons/amazonwebservices.svg" alt="">AWS<small>deploy</small></span>
+    <span class="lp"><img src="assets/icons/microsoftazure.svg" alt="">Azure<small>GenAI</small></span>
+    <span class="lp"><img src="assets/icons/pytorch.svg" alt="">PyTorch<small>speech</small></span>
+    <span class="lp"><img src="assets/icons/tensorflow.svg" alt="">TensorFlow<small>CNN</small></span>
+    <span class="lp"><img src="assets/icons/openai.svg" alt="">OpenAI API<small>NLP</small></span>
+    <span class="lp"><img src="assets/icons/github.svg" alt="">GitHub<small>git</small></span>
+    <span class="lp"><img src="assets/icons/androidstudio.svg" alt="">Android Studio<small>mobile</small></span>
+    <span class="lp"><img src="assets/icons/espressif.svg" alt="">ESP32<small>IoT</small></span>
+  </div>
+  <div class="sk-groups">
+    <div><b>Languages</b><span>Python, Java, C, JavaScript, SQL</span></div>
+    <div><b>Frontend</b><span>React.js, Next.js, HTML, CSS, responsive UI</span></div>
+    <div><b>UI design</b><span>Figma, UI/UX, design systems, motion</span></div>
+    <div><b>Backend</b><span>Node.js, Flask, REST APIs, microservices, WebSockets</span></div>
+    <div><b>DevOps</b><span>Docker, Kubernetes, CI/CD (GitHub Actions), AWS, Azure</span></div>
+    <div><b>Testing</b><span>Jest, Vitest, Pytest, end-to-end testing</span></div>
+    <div><b>AI / ML</b><span>PyTorch, TensorFlow, Keras, SpeechBrain, NLP</span></div>
+    <div><b>AI Eng.</b><span>Claude Opus 5.5, Claude Code, prompt engineering</span></div>
+    <div><b>Core CS</b><span>DSA, OOP, DBMS, OS, Computer Networks</span></div>
   </div>
 </section>
 
@@ -689,11 +717,11 @@ footer{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-be
   </div>
   <div class="hint"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="currentColor"/></svg>click on a folder</div>
   <div class="folders">
-    <a class="folder" href="#agentapp"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/sites/zettatech-hero.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Agent app<br>&amp; support</a>
-    <a class="folder" href="#skinverse"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/img/skin-bottles.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Skinverse</a>
-    <a class="folder" href="#voiceprint"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/img/voice-mic.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Voiceprint<br>auth</a>
-    <a class="folder" href="#compost"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/img/iot-sprout.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Smart<br>compost</a>
-    <a class="folder" href="#aipipeline"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph gt g3"></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>AI video<br>pipeline</a>
+    <a class="folder" href="#agentapp"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek pk dark"><i>POST /api/leads <b>201</b></i><i>ws call.started</i><i>llm.extract <b>4/5</b></i><i>lead.qualified ✓</i></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Agent app<br>&amp; support</a>
+    <a class="folder" href="#skinverse"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek pk"><u class="cmx"><em style="opacity:1"></em><em style="opacity:0.35"></em><em style="opacity:0.12"></em><em style="opacity:0.3"></em><em style="opacity:1"></em><em style="opacity:0.3"></em><em style="opacity:0.1"></em><em style="opacity:0.35"></em><em style="opacity:1"></em></u></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Skinverse</a>
+    <a class="folder" href="#voiceprint"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek pk dark"><u class="wvx"><em style="height:20%"></em><em style="height:62%"></em><em style="height:89%"></em><em style="height:93%"></em><em style="height:70%"></em><em style="height:30%"></em><em style="height:53%"></em><em style="height:85%"></em><em style="height:94%"></em><em style="height:77%"></em><em style="height:40%"></em><em style="height:43%"></em><em style="height:79%"></em><em style="height:94%"></em><em style="height:84%"></em><em style="height:50%"></em><em style="height:33%"></em><em style="height:72%"></em><em style="height:93%"></em><em style="height:88%"></em><em style="height:60%"></em><em style="height:22%"></em><em style="height:64%"></em><em style="height:90%"></em></u></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Voiceprint<br>auth</a>
+    <a class="folder" href="#compost"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek ph"><img src="assets/img/iot-board.webp" alt=""></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>Smart<br>compost</a>
+    <a class="folder" href="#aipipeline"><span class="fd"><svg viewBox="0 0 130 100"><path d="M4 18a6 6 0 0 1 6-6h34l8 8h68a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--line)"/></svg><span class="peek pk"><i><b>role</b>: "scriptwriter"</i><i><b>task</b>: 5 hooks</i><i><b>model</b>: opus-5.5</i></span><svg class="front" viewBox="0 0 130 100"><path d="M4 40a6 6 0 0 1 6-6h110a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z" fill="var(--card)"/></svg></span>AI video<br>pipeline</a>
   </div>
 </section>
 
@@ -858,9 +886,9 @@ footer{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-be
     <div class="subcol mid">
       <div class="tote" role="img" aria-label="Skinverse tote bag mockup">
         <div class="items">
-          <div class="ph"><img src="assets/img/skin-bottles2.webp" alt=""></div>
-          <div class="ph"><img src="assets/img/skin-bottles.webp" alt=""></div>
-          <div class="ph"><img src="assets/img/skin-routine.webp" alt=""></div>
+          <div class="ph tc dark"><span>train.py</span><i><b>model</b> = MobileNetV2(</i><i>&nbsp; weights=<b>"imagenet"</b>)</i><i><b>x</b> = aug(flip, rotate)</i><i>model.fit(x, y)</i><i class="ok">✓ epoch 30</i></div>
+          <div class="ph tc"><span>confusion</span><u class="cmx"><em style="opacity:1"></em><em style="opacity:0.35"></em><em style="opacity:0.12"></em><em style="opacity:0.3"></em><em style="opacity:1"></em><em style="opacity:0.3"></em><em style="opacity:0.1"></em><em style="opacity:0.35"></em><em style="opacity:1"></em></u><i>mild · mod · sev</i></div>
+          <div class="ph tc"><span>result.json</span><i>{</i><i>&nbsp;"skin": <b>"combination"</b>,</i><i>&nbsp;"acne": <b>"mild"</b>,</i><i>&nbsp;"conf": <b>0.82</b></i><i>}</i></div>
         </div>
         <span class="handle l"></span><span class="handle r"></span>
         <div class="bag"><div><span>SKINVERSE</span><small>know your skin</small></div></div>
@@ -1145,7 +1173,7 @@ footer{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-be
   <h2 class="h2">Experience</h2>
   <div class="job now"><div class="when">2026 — PRESENT<br>10-MONTH INTERNSHIP</div><div>
     <h4>Software Engineering Intern: Full-Stack, UI/UX &amp; Product Support <em>· Zetta Tech</em></h4>
-    <p>Designed and developed zettatech.in, bullionwale.com, demo.bullionwale.com and coinsandbars.in end to end, from UI design to React/Next.js, APIs and microservices, Docker, Kubernetes and GitHub Actions CI/CD with automated tests. Production support for a real-estate CRM used daily by many agents. Generative-AI video workflows with Claude Opus 5.5 that reached millions of views.</p></div></div>
+    <p>Designed and developed the zettatech.in marketing site, bullionwale.com, demo.bullionwale.com and coinsandbars.in end to end, from UI design to React/Next.js, APIs and microservices, Docker, Kubernetes and GitHub Actions CI/CD with automated tests. Production support for a real-estate CRM used daily by many agents. Generative-AI video workflows with Claude Opus 5.5 that reached millions of views.</p></div></div>
   <div class="job"><div class="when">JUN 2025</div><div>
     <h4>Full Stack Developer Intern <em>· Quadrobay Technologies</em></h4>
     <p>5+ full-stack modules, multiple API integrations and 3+ admin-panel features.</p></div></div>
@@ -1165,8 +1193,8 @@ footer{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-be
   </div>
   <div class="ship">
     <article class="w">
-      <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>zettatech.in</span></div><video src="assets/video/zettatech-scroll.mp4" poster="assets/sites/zettatech-hero.webp" autoplay muted loop playsinline preload="metadata"></video></div>
-      <div class="w-body"><h3>Zetta Tech</h3><p>Website for an AI-native real-estate CRM, with animated product demos and an ROI calculator.</p>
+      <div class="browser"><div class="bbar"><i></i><i></i><i></i><span>zettatech.in · marketing site</span></div><video src="assets/video/zettatech-scroll.mp4" poster="assets/sites/zettatech-hero.webp" autoplay muted loop playsinline preload="metadata"></video></div>
+      <div class="w-body"><h3>Zetta Tech</h3><p><b>Marketing site</b> for Zetta Tech's AI-native real-estate CRM, with animated product demos and an ROI calculator.</p>
         <div class="stackrow"><span><img src="assets/icons/react.svg" alt="">React</span><span><img src="assets/icons/vercel.svg" alt="">Vercel</span><span><img src="assets/icons/figma.svg" alt="">Figma</span></div>
         <div class="links"><a class="visit" href="https://zettatech.in" target="_blank" rel="noopener">zettatech.in ↗</a></div></div>
     </article>
