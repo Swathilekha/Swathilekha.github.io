@@ -832,6 +832,18 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:.95}
 .pbtn,.sbtn{width:34px!important;height:34px!important;border-radius:50%;background:rgba(255,255,255,.18)!important;position:relative}
 .pbtn::before,.pbtn::after{content:"";position:absolute;top:10px;width:4px;height:14px;background:#fff;border-radius:2px}.pbtn::before{left:12px}.pbtn::after{right:12px}
 .sbtn::before{content:"";position:absolute;inset:11px;background:#fff;border-radius:3px}
+
+.pc-ph .phone{width:min(196px,49%)}
+.pc-ph .phone:only-child{width:min(210px,100%)}
+.pv2 .tl2{padding:12px;gap:6px}
+.chartimg,.gimg img{margin:0 auto;max-width:100%}
+.chartimg{padding:6px}
+.gimg{display:flex;justify-content:center;background:transparent!important;box-shadow:none!important}
+.gimg img{border-radius:16px;box-shadow:0 14px 30px -22px rgba(33,20,46,.45)}
+
+.chartimg{background:transparent!important;padding:0!important}
+.tl2.chart{justify-items:center}
+.tl2.chart h6{justify-self:stretch}
 </style>
 
 <nav aria-label="Main">
@@ -949,7 +961,7 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:.95}
       <div class="rp-stats"><div><b>1000+</b><span>images</span></div><div><b>2</b><span>tasks</span></div><div><b>CNN</b><span>MobileNetV2</span></div></div></div>
       <div class="pv2" style="--cols:minmax(0,380px) 1fr 1fr"><div class="pc2 pc-ph"><div class="phones mi"><div class="phone"><div class="screen"><div class="scan" style="height:62%;background:linear-gradient(180deg,#FBD3E9,#E7DAFB)"><svg viewbox="0 0 100 120" fill="none" stroke="#6D3A8C" stroke-width="2.6" style="width:58%"><ellipse cx="50" cy="58" rx="32" ry="42"></ellipse><path d="M36 50q5-4 10 0M54 50q5-4 10 0M50 58v12q-3 3 0 4M40 86q10 7 20 0" stroke-linecap="round"></path></svg><span class="scanline"></span></div><div class="res"><b>Scanning…</b><span class="muted">hold still for a moment</span></div></div></div><div class="phone"><div class="screen"><div class="scr-h"><span>result</span><b>Your skin</b></div><div class="scr-b"><div class="lr"><i style="background:#E070B8">✓</i><div><b>Combination</b><small>skin type</small></div><span class="st3" style="background:#fde3f1;color:#a3266b">0.82</span></div><div class="lr"><i style="background:#6D3A8C">!</i><div><b>Mild acne</b><small>severity</small></div><span class="st3" style="background:#e4e8ff;color:#2f3d9e">LOW</span></div><div class="bars" style="margin-top:4px"><div style="grid-template-columns:62px 1fr">Oily<u><i style="width:11%;background:#E070B8"></i></u></div><div style="grid-template-columns:62px 1fr">Dry<u><i style="width:5%;background:#C8A2D8"></i></u></div><div style="grid-template-columns:62px 1fr">Normal<u><i style="width:2%"></i></u></div></div><span class="muted" style="font-size:9px">example result</span></div></div></div></div>
           </div><div class="pc2"><div class="tl2 t-photo gimg mi"><img src="assets/gen/skinverse.webp" alt="Skin-scan app with skincare products and progress charts"></div>
-        <div class="tl2 t-lav mi chart" style=""><h6>Training accuracy<em class="ill">illustrative</em></h6><img class="chartimg" src="assets/charts/sk_training.webp" alt="Training accuracy curves over 30 epochs" loading="lazy"></div><div class="tl2 t-peach mi"><h6>Model card</h6><p class="mc" style="color:#21142E"><b>backbone</b> MobileNetV2<br><b>input</b> 224×224 crop<br><b>data</b> 1000+ images</p></div>
+        <div class="tl2 t-lav mi chart" style=""><h6>Training accuracy<em class="ill">illustrative</em></h6><img class="chartimg" src="assets/charts/sk_training.webp" alt="Training accuracy curves over 30 epochs" loading="lazy"></div>
           </div><div class="pc2"><div class="tl2 t-pink mi chart" style=""><h6>Confusion matrix<em class="ill">illustrative</em></h6><img class="chartimg" src="assets/charts/sk_confusion.webp" alt="Normalised confusion matrix for acne severity" loading="lazy"></div>
           <div class="tl2 t-mint mi chart" style=""><h6>Augmentation</h6><img class="chartimg" src="assets/charts/sk_augment.webp" alt="Sample image with flip, rotation and low-light augmentation" loading="lazy"></div>
           
@@ -1157,10 +1169,18 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:.95}
   if(window.lottie){document.querySelectorAll('[data-lottie]').forEach(function(el){try{window.lottie.loadAnimation({container:el,renderer:'svg',loop:true,autoplay:!reduce,path:el.dataset.lottie});}catch(e){}});}
   document.querySelectorAll('.xj').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('open')});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.classList.toggle('open')}});});
   function level(){document.querySelectorAll('.pv2').forEach(function(g){var cols=[].slice.call(g.children);
+      g.querySelectorAll('.chartimg,.gimg img').forEach(function(m){m.style.maxHeight='';m.style.width=''});
       cols.forEach(function(c){[].forEach.call(c.children,function(t){t.style.minHeight=''})});
       if(matchMedia('(max-width:960px)').matches)return;
+      var ph=g.querySelector('.pc-ph');var pe=ph&&ph.querySelector('.phones');var target=pe?pe.getBoundingClientRect().height+8:0;
+      /* 1. fit taller columns to the phones by scaling their charts/pictures (never cropping) */
+      cols.forEach(function(c){if(c===ph)return;var h=c.getBoundingClientRect().height;if(!target||h<=target+2)return;
+        var media=[].slice.call(c.querySelectorAll('.chartimg,.gimg img'));if(!media.length)return;
+        var mh=media.reduce(function(a,m){return a+m.getBoundingClientRect().height},0),fixed=h-mh,allowed=target-fixed;
+        var k=Math.max(.62,allowed/mh);media.forEach(function(m){m.style.maxHeight=(m.getBoundingClientRect().height*k)+'px';m.style.width='auto'});});
+      /* 2. stretch shorter columns so all end level */
       var hs=cols.map(function(c){return c.getBoundingClientRect().height}),mx=Math.max.apply(null,hs);
-      cols.forEach(function(c,i){var d=mx-hs[i];if(d<3)return;
+      cols.forEach(function(c,i){var d=mx-hs[i];if(d<3||c===ph)return;
         var ts=[].slice.call(c.children).filter(function(x){return x.classList.contains('tl2')&&!x.classList.contains('gimg')});
         var pref=ts.filter(function(x){return !x.classList.contains('chart')});var use=pref.length?pref:ts;if(!use.length)return;
         var each=d/use.length;use.forEach(function(t){t.style.minHeight=(t.getBoundingClientRect().height+each)+'px'});});});}
