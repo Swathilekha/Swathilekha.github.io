@@ -220,7 +220,7 @@ nav .wrap{display:flex;align-items:center;gap:22px;height:62px}
 .g b{font:800 22px/1.1 var(--f)}
 .meter{height:6px;border-radius:6px;background:var(--card);overflow:hidden;margin-top:4px}.meter i{display:block;height:100%;background:var(--green);border-radius:6px}
 /* prompt editor */
-.editor{display:grid;grid-template-columns:24% 1fr 30%;font:500 11px/1.7 var(--m);color:#21142E;background:#fff;min-height:220px}
+.editor{display:grid;grid-template-columns:30% minmax(0,1fr) 27%;font:500 11px/1.7 var(--m);color:#21142E;background:#fff;min-height:220px}
 .tree{background:#F7EDFF;border-right:1px solid #E8DEF1;padding:12px 10px;display:grid;align-content:start;gap:2px;color:#76698A}
 .tree .on{background:#fff;color:#21142E;border-radius:4px;padding:0 4px;box-shadow:0 0 0 1px #C8A2D8}
 .code{padding:12px;overflow:hidden}
@@ -803,6 +803,8 @@ h2{font-size:clamp(30px,4.4vw,52px);line-height:.95}
 .sens b{font-size:16px}
 .pv2 .laptop{padding:4px 6% 10px}
 @media (max-width:960px){.pv2{grid-template-columns:minmax(0,1fr)}.pc-ph{align-self:auto}}
+.tree{min-width:0;overflow:hidden}.tree span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tree .on{margin-right:4px}.code{min-width:0}.out{min-width:0}
 </style>
 
 <nav aria-label="Main">
